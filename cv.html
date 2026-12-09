@@ -90,6 +90,15 @@
   .earlier .row b { font-weight: 600; }
   .earlier .row span { color: var(--n800); }
 
+  /* Project lists: title · client, years, one description line, stack */
+  .grp { margin: 0 0 1.2mm; }
+  .pj + .grp { margin-top: 3.6mm; }
+  .pj { padding: 1.9mm 0 2mm; border-top: 1px solid var(--rule); }
+  .pj-h { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: baseline; }
+  .pj-t { font-size: 8.8pt; font-weight: 600; letter-spacing: -.01em; }
+  .pj-t span { font-weight: 400; color: var(--n800); }
+  .pj p { margin-top: .5mm; font-size: 8pt; line-height: 1.45; color: var(--body); }
+  .pj .stack { margin-left: .8mm; font-size: 7pt; color: var(--accent); }
   /* Cards: label, title, description, stack */
   .lede { margin: -1.2mm 0 3.4mm; font-size: 8.4pt; color: var(--body); }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.4mm 7mm; }
@@ -108,6 +117,7 @@
   .items b { display: block; font-size: 8pt; font-weight: 550; color: var(--ink); line-height: 1.4; }
   .nw { white-space: nowrap; }
   .items span { display: block; font-size: 7.3pt; color: var(--muted); line-height: 1.45; margin-top: .3mm; }
+  .clients { font-size: 8pt; color: var(--body); line-height: 1.55; }
   .kv { display: grid; grid-template-columns: 12mm 1fr; gap: 1.4mm 1mm; font-size: 8pt; color: var(--body); line-height: 1.45; }
   .kv dt { font-size: 7pt; color: var(--muted); line-height: 1.66; }
 
@@ -142,7 +152,7 @@
   </header>
 
   <div class="summary">
-    <p>I build <strong>client-facing AI teams</strong>, win the work in front of the customer, and take AI from <strong>first demo to production</strong> in regulated enterprises. A quant by training who still writes the code. Copenhagen-based, with a network across Danish and European life science and finance.</p>
+    <p>I build <strong>client-facing AI teams</strong>, win the work in front of the customer, and take AI from <strong>use case to rollout</strong> in regulated enterprises. A quant by training who still writes the code. Copenhagen&#8209;based, with a network across Danish and European life science and finance.</p>
     <div class="stats">
       <div class="stat"><div class="v">3<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="to"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>20<sup>×2</sup></div><div class="l">people, in two AI practices I built</div></div>
       <div class="stat"><div class="v">Top 20</div><div class="l">pharma clients in Europe and the US</div></div>
@@ -158,11 +168,11 @@
           <div class="job-h"><div class="job-t">Head of AI <span>· Intellishore, part of Solita Group</span></div><div class="when">2025 – present</div></div>
           <div class="job-sub">AI, machine learning and AI engineering for pharma and healthcare</div>
           <ul class="b">
-            <li><strong>Own the AI practice</strong> end to end: strategy, offerings, hiring and delivery.</li>
-            <li><strong>Grew the team from 3 to 20</strong> consultants, data scientists and AI engineers, and run its recruiting, coaching and delivery standards.</li>
+            <li><strong>Own the AI practice</strong> end to end: strategy, offerings, hiring, and a delivery model that takes AI from probe to regulated production.</li>
+            <li><strong>Grew the team from 3 to 20</strong> forward-deployed engineers, deployment strategists, product designers and data scientists.</li>
             <li><strong>Commercial mindset</strong>: meet, demo, pitch and close with enterprise clients, and write the proposals and statements of work behind each deal.</li>
-            <li><strong>Advisor to client leadership</strong> on AI strategy and solution architecture, and accountable through delivery.</li>
-            <li><strong>Hands-on architect</strong> on the flagship builds, and drove the firm’s own AI adoption.</li>
+            <li><strong>Advisor to client leadership</strong> on AI strategy, governance and solution architecture, and accountable through delivery.</li>
+            <li><strong>Player-coach</strong>: own the architecture and code alongside the client’s developers.</li>
           </ul>
         </div>
         <div class="job">
@@ -170,8 +180,7 @@
           <div class="job-sub">Five roles in six years: Junior Consultant<i>›</i>Data Science Consultant<i>›</i>Senior Data Scientist<i>›</i>Manager, Data &amp; Analytics<i>›</i>Head of AI &amp; Automation</div>
           <ul class="b">
             <li><strong>Built and led the AI &amp; Automation practice</strong> from 3 to 20 people, delivering ML, automation and GenAI for top 20 pharma.</li>
-            <li><strong>Put AI inside Veeva and Salesforce</strong>: trial-document classification, AI-assisted MLR review and content generation.</li>
-            <li><strong>Data scientist, 2019 – 2022</strong>: NLP, document classification and full-stack development.</li>
+            <li><strong>Lead AI architect</strong> for top-20 pharma, building AI into Veeva and Salesforce: MLR review for ~150 reviewers worldwide and classification of ~200,000 trial documents a year.</li>
             <li><strong>Employee-elected board member</strong> under Danish co-determination, 2021 – 2023.</li>
           </ul>
         </div>
@@ -209,14 +218,16 @@
       </section>
 
       <section>
-        <h2>Toolbox</h2>
-        <dl class="kv">
-          <dt>AI</dt><dd>Claude Code, Claude API, MCP, Azure OpenAI, LangGraph</dd>
-          <dt>Code</dt><dd>Python, TypeScript, SQL, Rust</dd>
-          <dt>Product</dt><dd>React, Next.js, FastAPI</dd>
-          <dt>Data</dt><dd>PostgreSQL, DuckDB, Polars, XGBoost</dd>
-          <dt>Cloud</dt><dd>Azure, AWS, GCP, Bicep, Terraform, Docker</dd>
-        </dl>
+        <h2>Clients</h2>
+        <p class="clients">Global top-20 pharma, Danish pharma, biotech and medtech, and European consumer health</p>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <ul class="items">
+          <li><b>Danish</b><span>Native</span></li>
+          <li><b>English</b><span>Native or bilingual</span></li>
+        </ul>
       </section>
     </aside>
   </div>
@@ -230,49 +241,52 @@
     <main>
       <section>
         <h2>Selected work</h2>
-        <div class="grid">
-          <div class="card"><div class="kicker">Client · Commercial</div><h3>Account-team AI companion</h3>
-            <p>Full-stack, AI-first customer engagement platform, built and deployed in the client’s VPC. One governed data model across CRM, account plans and sales, with AI briefings, debriefs and grounded chat.</p>
-            <div class="stack">Next.js · FastAPI · PostgreSQL · Entra ID · Bicep on Azure · 770+ ADRs</div></div>
-          <div class="card"><div class="kicker">Client · R&amp;D and strategy</div><h3>Competitive intelligence platform</h3>
-            <p>Connector-based ingestion from FDA, EMA, ClinicalTrials.gov, PubMed and OpenFDA. A two-stage LLM pipeline extracts entities and scores relevance against weighted competitor tiers.</p>
-            <div class="stack">FastAPI · async SQLAlchemy · PostgreSQL + pgvector · Azure OpenAI · React</div></div>
-          <div class="card"><div class="kicker">Client · Analytics</div><h3>Generative BI</h3>
-            <p>Natural-language analytics on uploaded tables. The LLM writes the SQL and DuckDB executes it deterministically, so the narrative and the chart come from one computed result.</p>
-            <div class="stack">FastAPI · DuckDB · Pandas · Azure OpenAI · React</div></div>
-          <div class="card"><div class="kicker">Internal · Productivity</div><h3>Agentic personal assistant</h3>
-            <p>An unattended Claude agent reads Outlook, Teams, SharePoint and meeting notes on a schedule and returns a five-minute brief with drafted replies. It proposes; it never sends.</p>
-            <div class="stack">Claude skills · MCP connectors · scheduled runs · Notion · React</div></div>
-          <div class="card"><div class="kicker">Internal · Sales</div><h3>Cross-sell platform</h3>
-            <p>A matrix of proven AI cases against every client and prospect, showing where each case is live, being pitched or open territory, with coverage analytics.</p>
-            <div class="stack">React · TypeScript · Supabase · Vercel · SSO</div></div>
-          <div class="card"><div class="kicker">Internal · Enablement</div><h3>Brand skills and design system</h3>
-            <p>Claude skills and a shared design system that let anyone in the firm generate on-brand decks, documents and apps.</p>
-            <div class="stack">Claude skills · design system · design tokens · plugin marketplace</div></div>
-        </div>
+        <p class="lede">I led most of these end to end: finding the use case and tying it to strategy and business goals, then building, testing, implementing and rolling it out.</p>
+        <div class="kicker grp">Client work</div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Account-team AI companion <span>· Danish pharma</span></div><div class="when">2026 – present</div></div>
+            <p>Platform for ~30 UK account managers: briefings, next-best actions and grounded chat, in the client’s own Azure tenant. <span class="stack">Next.js · FastAPI · PostgreSQL · Entra ID</span></p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Competitive intelligence platform <span>· Danish biotech</span></div><div class="when">2025 – present</div></div>
+            <p>Turns publications, trials and regulatory decisions into scored signals for ~25 users, on the firm’s reusable accelerator. <span class="stack">FastAPI · pgvector · Azure OpenAI · React</span></p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">AI-assisted MLR review <span>· Top-20 pharma and consumer health</span></div><div class="when">2023 – 2025</div></div>
+            <p>Checks promotional material against guidelines before MLR, citing evidence. Used by ~150 reviewers and ~40 users in 8 markets. <span class="stack">Azure OpenAI · AI Search · OCR · RAG</span></p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Generative BI <span>· Client</span></div><div class="when">2025</div></div>
+            <p>Ask uploaded tables in plain language: the LLM writes SQL and DuckDB computes, so chart and narrative share one result. <span class="stack">FastAPI · DuckDB · Azure OpenAI · React</span></p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Trial-document classification <span>· US top-20 pharma</span></div><div class="when">2024</div></div>
+            <p>Classifies ~200,000 trial master file documents a year under GCP, routing uncertain cases to a human and logging every decision. <span class="stack">Azure OpenAI · RAG · OCR · LLM evaluation</span></p></div>
+        <div class="kicker grp">Internal</div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">AI delivery model <span>· Reference architecture</span></div><div class="when">2025 – present</div></div>
+            <p>Four stages from Probe to Regulated Production, each with set requirements for evaluation, security and human control. <span class="stack">AI governance · OWASP · spec-driven development</span></p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Agentic personal assistant <span>· Productivity</span></div><div class="when">2026</div></div>
+            <p>A scheduled Claude agent reads mail, Teams, SharePoint and meeting notes, then drafts a five-minute brief and replies it never sends. <span class="stack">Claude skills · MCP · Notion</span></p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Brand skills and design system <span>· Enablement</span></div><div class="when">2026</div></div>
+            <p>Claude skills and a shared design system for on-brand decks, documents and apps across the firm. <span class="stack">Claude skills · design tokens · plugin marketplace</span></p></div>
       </section>
 
       <section>
         <h2>After hours</h2>
         <p class="lede">A builder at heart: most evenings end in a side project, held to the same standard as client work.</p>
-        <div class="grid">
-          <div class="card"><div class="kicker">Machine learning</div><h3>Prediction-market models</h3>
-            <p>Gradient-boosted models price esports matches and trade them automatically, generating real passive income.</p>
-            <div class="stack">Python · XGBoost · LightGBM · Polars · PostgreSQL · FastAPI · Docker</div></div>
-          <div class="card"><div class="kicker">Data engineering</div><h3>Trade Prince</h3>
-            <p>Hourly market-data pipeline and pricing engine for an in-game economy.</p>
-            <div class="stack">Lua · Python · Blizzard API</div></div>
-          <div class="card"><div class="kicker">Optimization</div><h3>Crafting solver</h3>
-            <p>An exact Markov decision process for a game’s crafting system, solved by policy iteration.</p>
-            <div class="stack">Rust · MDP · policy iteration</div></div>
-          <div class="card"><div class="kicker">Realtime app</div><h3>Inside Joke</h3>
-            <p>A party quiz built from group-chat exports with LLMs, played live on the TV and every phone.</p>
-            <div class="stack">Python · Supabase Realtime · React · Cloudflare</div></div>
-        </div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Prediction-market models <span class="stack">Python · XGBoost · LightGBM · Polars · Docker</span></div><div class="when">2026 – present</div></div>
+            <p>Esports pricing models that trade automatically and generate real passive income.</p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Trade Prince <span class="stack">Lua · Python · Blizzard API</span></div><div class="when">2026</div></div>
+            <p>Hourly market-data pipeline and pricing engine for an in-game economy.</p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Crafting solver <span class="stack">Rust · MDP · policy iteration</span></div><div class="when">2025 – 2026</div></div>
+            <p>Exact Markov decision process for in-game crafting, solved by policy iteration.</p></div>
+          <div class="pj"><div class="pj-h"><div class="pj-t">Inside Joke <span class="stack">Python · Supabase Realtime · React</span></div><div class="when">2026</div></div>
+            <p>Party quiz generated from group chats with LLMs, played live on the TV and phones.</p></div>
       </section>
     </main>
 
     <aside class="side">
+      <section>
+        <h2>Toolbox</h2>
+        <dl class="kv">
+          <dt>AI</dt><dd>Claude Code, Claude API, MCP, Azure OpenAI, LangGraph</dd>
+          <dt>Code</dt><dd>Python, TypeScript, SQL, Rust</dd>
+          <dt>Product</dt><dd>React, Next.js, FastAPI</dd>
+          <dt>Data</dt><dd>PostgreSQL, DuckDB, Polars, XGBoost</dd>
+          <dt>Cloud</dt><dd>Azure, AWS, GCP, Bicep, Terraform, Docker</dd>
+        </dl>
+      </section>
 
       <section>
         <h2>Certifications</h2>
@@ -289,14 +303,6 @@
           <li><b>Embedding GenAI in Veeva Vault</b><span>Veeva Summit, Europe and Boston</span></li>
           <li><b>Drivers-based ML forecasting through loss of exclusivity</b><span>Webinar</span><span>2026</span></li>
           <li><b>1.2M+ views on data science and Python</b><span>Medium, Towards Data Science</span></li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Languages</h2>
-        <ul class="items">
-          <li><b>Danish</b><span>Native</span></li>
-          <li><b>English</b><span>Native or bilingual</span></li>
         </ul>
       </section>
     </aside>

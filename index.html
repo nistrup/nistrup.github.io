@@ -149,12 +149,14 @@ section { position: relative; }
 .p-ember  { --c1: #8f2f26; --c2: #4b3a5c; --c3: #c47a3c; --c4: #110709; --x1: 35%; --y1: 60%; --a: 60deg; }
 .p-dust   { --c1: #e8a14d; --c2: #3c6e9e; --c3: #f6e2bd; --c4: #1b1208; --x2: 75%; --y2: 35%; --a: 175deg; }
 .p-party  { --c1: #b8607e; --c2: #c9a24a; --c3: #5b5c9c; --c4: #140a10; --x3: 25%; --y3: 80%; --a: 30deg; }
+.p-slate  { --c1: #3d5a80; --c2: #98c1d9; --c3: #e0fbfc; --c4: #0b1320; --x2: 70%; --y2: 70%; --a: 200deg; }
 .p-silk   { --c1: #9aa3b5; --c2: #4b5466; --c3: #e6e9ef; --c4: #1a1d24; }
 .p-forest { --c1: #2f6b3a; --c2: #b8582e; --c3: #f2e3c4; --c4: #0d130c; --x1: 18%; --y1: 40%; --x2: 70%; --y2: 30%; --x3: 50%; --y3: 70%; }
 
 /* ---------- carousel ---------- */
 .row-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
 .arrows { display: flex; gap: 8px; }
+@media (max-width: 760px) { .row-head { flex-wrap: wrap; } .row-head .lede { order: 3; flex-basis: 100%; } }
 .arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--g300); display: grid; place-items: center; transition: border-color .2s, background .2s; }
 .arrows button:hover { border-color: var(--ink); background: var(--mist); }
 .arrows svg { width: 16px; height: 16px; }
@@ -440,7 +442,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
       <h1>Applied AI,<br><em>obsessively</em> optimized</h1>
     </div>
     <div class="hero-side">
-      <p>I’m Peter Nistrup, Head of AI in Copenhagen. I take AI for pharma and healthcare from the first pitch to production. After hours I write solvers for games that never asked for one.</p>
+      <p>I’m Peter Nistrup, Head of AI in Copenhagen. I take AI for pharma and healthcare end to end, from use case to rollout. After hours I write solvers for games that never asked for one.</p>
       <div class="btns">
         <a class="pill pill-light" href="#work">See the work</a>
         <a class="pill pill-ghost" href="cv.html">Download CV</a>
@@ -489,8 +491,8 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
     </div>
     <div>
       <ol class="roles">
-        <li class="now rv"><span class="yr">2025 – now</span><span class="t">Head of AI<span>Leading the AI practice: generative AI, ML and AI engineering for pharma and healthcare. Grew the team from 3 to 20 since early 2025, and lead the commercial side: pitches, demos, proposals and SOWs.</span></span><span class="org"><img src="img/logos/intellishore.svg" alt="Intellishore" style="--h:36px" loading="lazy"></span></li>
-        <li class="rv"><span class="yr">2019 – 2025</span><span class="t">Five roles in six years<span>Built the AI &amp; Automation practice from around 3 to 20 people for top-20 pharma clients, and served as employee-elected board member.</span>
+        <li class="now rv"><span class="yr">2025 – now</span><span class="t">Head of AI<span>Leading the AI practice end to end, from use case to rollout, as a player-coach on client builds. Grew the team from 3 to 20 forward-deployed engineers, deployment strategists, product designers and data scientists since early 2025, and lead the commercial side: pitches, demos, proposals and SOWs.</span></span><span class="org"><img src="img/logos/intellishore.svg" alt="Intellishore" style="--h:36px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2019 – 2025</span><span class="t">Five roles in six years<span>Built the AI &amp; Automation practice from around 3 to 20 people for top-20 pharma clients, led the architecture of AI-assisted MLR review and trial-document classification, and served as employee-elected board member.</span>
           <span class="ladder"><b>Junior Consultant</b><b>Data Science Consultant</b><b>Senior Data Scientist</b><b>Manager, Data &amp; Analytics</b><b>Head of AI &amp; Automation</b></span></span><span class="org"><img src="img/logos/base.svg" alt="BASE life science" style="--h:34px" loading="lazy"></span></li>
         <li class="rv"><span class="yr">2018 – 2019</span><span class="t">Data Management<span>Reference and market data.</span></span><span class="org"><img src="img/logos/danskebank.svg" alt="Danske Bank" style="--h:17px" loading="lazy"></span></li>
         <li class="rv"><span class="yr">2015 – 2018</span><span class="t">Portfolio Asset Management</span><span class="org"><img src="img/logos/danskeinvest.svg" alt="Danske Invest" style="--h:17px" loading="lazy"></span></li>
@@ -560,20 +562,24 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 <section class="sec" id="work">
   <div class="wrap row-head">
     <h2 class="h2" data-split>Selected work.</h2>
+    <p class="lede rv" style="max-width:46ch">I led most of these end to end: finding the use case and tying it to business goals, then build, testing and rollout.</p>
     <div class="arrows">
       <button type="button" data-scroll="-1" aria-label="Previous projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
       <button type="button" data-scroll="1" aria-label="Next projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
     </div>
   </div>
   <div class="track" id="track">
-    <button class="card rv" data-open="d-oneview"><div class="art p-orbit"><div class="glyph" data-g="orbit"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>ONE View · Pharma</small>An AI companion that gives account teams one view of everything</span></button>
-    <button class="card rv" style="--d:80ms" data-open="d-ci"><div class="art p-radar"><div class="glyph" data-g="radar"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Competitive intelligence · R&amp;D</small>A platform that watches the FDA, EMA and PubMed for strategy teams</span></button>
-    <button class="card rv" style="--d:160ms" data-open="d-hub"><div class="art p-sun"><div class="glyph" data-g="sun"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Agentic personal assistant · Productivity</small>A chief of staff that drafts everything and sends nothing</span></button>
-    <button class="card rv" style="--d:240ms" data-open="d-xsell"><div class="art p-matrix"><div class="glyph" data-g="matrix"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Cross-sell platform · Internal</small>Which proven AI case belongs at which client, as a single matrix</span></button>
-    <button class="card rv" data-open="d-cwyd"><div class="art p-chat"><div class="glyph" data-g="chat"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Generative BI · Analytics</small>Ask a spreadsheet anything and get SQL, a chart and a straight answer</span></button>
-    <button class="card rv" data-open="d-deck"><div class="art p-deck"><div class="glyph" data-g="deck"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Brand skills and design system · Internal</small>On-brand decks, documents and apps from a single prompt</span></button>
-    <button class="card rv" data-open="d-content"><div class="art p-shield"><div class="glyph" data-g="shield"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Agentic content · Medical</small>Pharma marketing content that cites its sources and revises itself</span></button>
-    <button class="card rv" data-open="d-forecast"><div class="art p-curve"><div class="glyph" data-g="curve"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Forecasting · Commercial</small>Forecasts that still hold when a competitor launches or exclusivity ends</span></button>
+    <button class="card rv" data-open="d-oneview"><div class="art p-orbit"><div class="glyph" data-g="orbit"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>ONE View · Pharma · Since 2026</small>An AI companion that gives account teams one view of everything</span></button>
+    <button class="card rv" style="--d:80ms" data-open="d-ci"><div class="art p-radar"><div class="glyph" data-g="radar"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Competitive intelligence · R&amp;D · Since 2025</small>A platform that watches the FDA, EMA and PubMed for strategy teams</span></button>
+    <button class="card rv" style="--d:160ms" data-open="d-mlr"><div class="art p-forest"><div class="glyph" data-g="cross"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>MLR review · Medical · 2023 – 2025</small>Promotional material pre-reviewed against guidelines, with evidence for every finding</span></button>
+    <button class="card rv" style="--d:240ms" data-open="d-cwyd"><div class="art p-chat"><div class="glyph" data-g="chat"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Generative BI · Analytics · 2025</small>Ask a spreadsheet anything and get SQL, a chart and a straight answer</span></button>
+    <button class="card rv" data-open="d-tmf"><div class="art p-silk"><div class="glyph" data-g="doc"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Trial documents · Clinical · 2024</small>~200,000 trial master file documents a year, classified under GCP</span></button>
+    <button class="card rv" style="--d:80ms" data-open="d-content"><div class="art p-shield"><div class="glyph" data-g="shield"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Agentic content · Medical</small>Pharma marketing content that cites its sources and revises itself</span></button>
+    <button class="card rv" style="--d:160ms" data-open="d-forecast"><div class="art p-curve"><div class="glyph" data-g="curve"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Forecasting · Commercial</small>Forecasts that still hold when a competitor launches or exclusivity ends</span></button>
+    <button class="card rv" style="--d:240ms" data-open="d-delivery"><div class="art p-slate"><div class="glyph" data-g="hex"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>AI delivery model · Internal · Since 2025</small>Four stages from probe to regulated production, each with its own bar</span></button>
+    <button class="card rv" data-open="d-hub"><div class="art p-sun"><div class="glyph" data-g="sun"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Agentic personal assistant · Productivity · 2026</small>A chief of staff that drafts everything and sends nothing</span></button>
+    <button class="card rv" style="--d:80ms" data-open="d-deck"><div class="art p-deck"><div class="glyph" data-g="deck"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Brand skills and design system · Internal · 2026</small>On-brand decks, documents and apps from a single prompt</span></button>
+    <button class="card rv" style="--d:160ms" data-open="d-xsell"><div class="art p-matrix"><div class="glyph" data-g="matrix"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Cross-sell platform · Internal</small>Which proven AI case belongs at which client, as a single matrix</span></button>
   </div>
 </section>
 
@@ -658,28 +664,28 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
   <div class="lab-grid" id="lab-grid">
     <article class="lab-card rv">
       <div class="art p-dust"><div class="glyph" data-g="cs2"></div><div class="shade"></div></div>
-      <h3><small>Machine learning</small>Prediction-market models</h3>
+      <h3><small>Machine learning · Since 2026</small>Prediction-market models</h3>
       <p>Gradient-boosted models price esports matches and trade them automatically, generating real passive income.</p>
       <div class="stats"><span>XGBoost and LightGBM</span><span>Polars and Postgres</span><span>Runs around the clock</span></div>
       <button class="pill pill-light" data-open="d-cs2">How it works</button>
     </article>
     <article class="lab-card rv" style="--d:100ms">
       <div class="art p-gold"><div class="glyph" data-g="wow"></div><div class="shade"></div></div>
-      <h3><small>Data engineering</small>Trade Prince</h3>
+      <h3><small>Data engineering · 2026</small>Trade Prince</h3>
       <p>Hourly market-data pipeline and pricing engine for an in-game economy.</p>
       <div class="stats"><span>Lua</span><span>Python collector</span><span>Blizzard API</span></div>
       <button class="pill pill-light" data-open="d-tp">How it works</button>
     </article>
     <article class="lab-card rv">
       <div class="art p-ember"><div class="glyph" data-g="poe2"></div><div class="shade"></div></div>
-      <h3><small>Optimization</small>Crafting solver</h3>
+      <h3><small>Optimization · 2025 – 2026</small>Crafting solver</h3>
       <p>An exact Markov decision process for a game’s crafting system, solved by policy iteration.</p>
       <div class="stats"><span>Rust simulator</span><span>MDP</span><span>Policy iteration</span></div>
       <button class="pill pill-light" data-open="d-poe">How it works</button>
     </article>
     <article class="lab-card rv" style="--d:100ms">
       <div class="art p-party"><div class="glyph" data-g="bubbles"></div><div class="shade"></div></div>
-      <h3><small>Realtime app</small>Inside Joke</h3>
+      <h3><small>Realtime app · 2026</small>Inside Joke</h3>
       <p>A party quiz built from group-chat exports with LLMs, played live on the TV and every phone.</p>
       <div class="stats"><span>Python NLP</span><span>Supabase Realtime</span><span>React</span></div>
       <button class="pill pill-light" data-open="d-ij">How it works</button>
@@ -695,7 +701,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
       <p class="lede rv" style="max-width:42ch">Four principles that hold whether the system is a regulated pharma platform or a World of Warcraft addon.</p>
     </div>
     <div class="pr-grid">
-      <div class="pr rv"><span class="n">01</span><h3>Ship to production</h3><p>The work counts when it runs in the client’s own environment, with compliance, QA and data protection designed in from day one.</p><div class="seen"><b>Seen in</b>ONE View · competitive intelligence · Veeva</div></div>
+      <div class="pr rv"><span class="n">01</span><h3>Ship to production</h3><p>The work counts when it runs in the client’s own environment, with compliance, QA and data protection designed in from day one.</p><div class="seen"><b>Seen in</b>ONE View · AI delivery model · MLR review</div></div>
       <div class="pr rv" style="--d:80ms"><span class="n">02</span><h3>The AI proposes, people decide</h3><p>Agents draft, rank and recommend. Anything that sends, books, buys or trades has a human approval or a kill switch in front of it.</p><div class="seen"><b>Seen in</b>Agentic personal assistant · Trade Prince · prediction-market models</div></div>
       <div class="pr rv" style="--d:160ms"><span class="n">03</span><h3>Measure honestly</h3><p>The LLM never does the arithmetic; code computes every number. Systems grade their own advice and report ranges instead of one flattering estimate.</p><div class="seen"><b>Seen in</b>Generative BI · prediction-market models · Trade Prince</div></div>
       <div class="pr rv" style="--d:240ms"><span class="n">04</span><h3>Build the team, write it down</h3><p>Hire for curiosity, coach for ownership, and record every decision that isn’t obvious, so the team can grow without repeating old debates.</p><div class="seen"><b>Seen in</b>Two teams grown from 3 to 20 · 770+ decision records</div></div>
@@ -738,9 +744,9 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 
 <template id="d-oneview" data-p="p-orbit" data-g="orbit">
-  <div class="k">ONE View, codename Orbit · Pharma commercial</div>
+  <div class="k">ONE View, codename Orbit · Pharma commercial · Since 2026</div>
   <h3 id="dlg-title">An AI companion for key-account teams</h3>
-  <p class="lead">A governed workspace for a European pharma company’s account teams. It brings CRM activity, key-account plans and sales into one model and puts AI into the account workflow itself.</p>
+  <p class="lead">A governed workspace for a European pharma company’s UK account teams, about 30 account managers, running entirely in the client’s own Azure tenant. It brings CRM activity, key-account plans and sales into one model and puts AI into the account workflow itself.</p>
   <h4>What it does</h4>
   <ul class="pts"><li>Briefs the rep before every interaction: what changed, what’s open, what to raise.</li><li>Drafts the debrief from the conversation afterwards, ready to review and file.</li><li>Tracks the portfolio against objectives across accounts, products and teams.</li><li>Chat over the account, grounded in the same governed data model.</li></ul>
   <h4>Under the hood</h4>
@@ -749,9 +755,9 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 </template>
 
 <template id="d-ci" data-p="p-radar" data-g="radar">
-  <div class="k">Competitive intelligence · R&amp;D, BD &amp; strategy</div>
+  <div class="k">Competitive intelligence · R&amp;D, BD &amp; strategy · Since 2025</div>
   <h3 id="dlg-title">Market signals, turned into decisions</h3>
-  <p class="lead">A platform that watches the FDA, EMA, ClinicalTrials.gov, PubMed, company press releases and OpenFDA safety alerts, then explains what each signal means for <em>your</em> pipeline.</p>
+  <p class="lead">A platform that watches the FDA, EMA, ClinicalTrials.gov, PubMed, company press releases and OpenFDA safety alerts, then explains what each signal means for <em>your</em> pipeline. Built on the firm’s reusable accelerator and now running for a Danish biotech’s CI, medical and commercial teams.</p>
   <h4>What it does</h4>
   <ul class="pts"><li>A two-stage LLM pipeline extracts entities, classifies the signal and scores relevance and sentiment.</li><li>Your company, pipeline, competitor tiers and relevance weights put every signal in context.</li><li>A morning briefing, product monitors, coverage analytics and hybrid keyword and vector search.</li><li>An LLM-written weekly digest covering competitor moves, regulatory news, opportunities and recommended actions.</li></ul>
   <h4>Under the hood</h4>
@@ -759,8 +765,41 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
   <div class="opt"><b>The optimization bit</b>Competitor tiers carry weights, so a phase 3 readout from your closest rival outranks a press release about someone’s new office.</div>
 </template>
 
+<template id="d-mlr" data-p="p-forest" data-g="cross">
+  <div class="k">AI-assisted MLR review · Medical &amp; regulatory · 2023 – 2025</div>
+  <h3 id="dlg-title">Promotional review, with evidence for every finding</h3>
+  <p class="lead">AI pre-review of promotional and medical material against brand and regulatory guidelines before MLR sign-off. Built for a global top-20 pharma company and a European consumer-health company: about 150 reviewers worldwide and 40 users in 8 markets.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>OCR extraction, then LLM review with RAG over the client’s own guidelines and SOPs.</li><li>Structured findings, each with an evidence reference, in a reviewer UI that collects feedback.</li><li>Review agents configured per market, behind one gateway with model choice per agent, token logging and budget alerts.</li><li>Runs in the client’s own Azure tenant in the EU, inside the existing content and MLR process, with a full audit trail.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Azure OpenAI</span><span>Azure AI Search</span><span>Document Intelligence</span><span>FastAPI</span><span>React</span><span>Entra ID</span><span>Bicep</span></div>
+  <div class="opt"><b>The optimization bit</b>Every finding links to the guideline that triggered it, so a reviewer can accept or reject it in seconds.</div>
+</template>
+
+<template id="d-tmf" data-p="p-silk" data-g="doc">
+  <div class="k">Trial-document classification · Clinical operations · 2024</div>
+  <h3 id="dlg-title">Trial master file documents, classified at scale</h3>
+  <p class="lead">Automatic classification and metadata for trial master file documents against the TMF Reference Model, under GCP, for a US top-20 pharma company: about 200,000 documents a year.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>An LLM pipeline with RAG over the TMF Reference Model’s artefact definitions.</li><li>Uncertain documents go to manual review, and every decision lands in an audit trail.</li><li>An evaluation set tracks precision and recall as the pipeline changes.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Azure OpenAI</span><span>Embeddings</span><span>RAG</span><span>OCR</span><span>LLM evaluation</span></div>
+  <div class="opt"><b>The optimization bit</b>It knows when it’s unsure: a low-confidence document goes to a person instead of getting a guess.</div>
+</template>
+
+<template id="d-delivery" data-p="p-slate" data-g="hex">
+  <div class="k">AI delivery model · Internal · Since 2025</div>
+  <h3 id="dlg-title">From probe to regulated production</h3>
+  <p class="lead">One reference architecture and delivery model for every AI solution the practice builds, from the first prototype to regulated production.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>Four stages: Probe, Pilot, Production and Regulated Production.</li><li>Each stage sets the bar for evaluation, security, documentation and human control.</li><li>The standard across the 20-person practice, so every team ships the same way.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Reference architecture</span><span>AI governance</span><span>OWASP</span><span>Spec-driven development</span></div>
+  <div class="opt"><b>The optimization bit</b>Nobody argues about whether a pilot needs an audit trail; the stage already says so.</div>
+</template>
+
 <template id="d-hub" data-p="p-sun" data-g="sun">
-  <div class="k">Agentic personal assistant · Productivity</div>
+  <div class="k">Agentic personal assistant · Productivity · 2026</div>
   <h3 id="dlg-title">A chief of staff that drafts everything and sends nothing</h3>
   <p class="lead">An unattended Claude agent reads my Outlook mail and calendar, Teams, SharePoint and meeting notes at 06:45 on weekdays and every hour after that, decides what actually needs me, and writes it all to one page.</p>
   <h4>What it does</h4>
@@ -782,7 +821,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 </template>
 
 <template id="d-cwyd" data-p="p-chat" data-g="chat">
-  <div class="k">Generative BI · Analytics</div>
+  <div class="k">Generative BI · Analytics · 2025</div>
   <h3 id="dlg-title">Ask a spreadsheet anything</h3>
   <p class="lead">Upload a table and ask in plain language. You get the SQL, the result, a chart and a narrative, all computed from the same numbers.</p>
   <h4>What it does</h4>
@@ -793,7 +832,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 </template>
 
 <template id="d-deck" data-p="p-deck" data-g="deck">
-  <div class="k">Brand skills and design system · Internal</div>
+  <div class="k">Brand skills and design system · Internal · 2026</div>
   <h3 id="dlg-title">On-brand material from a single prompt</h3>
   <p class="lead">Claude skills and a shared design system that let anyone in the firm generate on-brand decks, documents and apps.</p>
   <h4>What it does</h4>
@@ -826,7 +865,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 </template>
 
 <template id="d-tp" data-p="p-gold" data-g="wow">
-  <div class="k">Data engineering · After hours</div>
+  <div class="k">Data engineering · After hours · 2026</div>
   <h3 id="dlg-title">Trade Prince</h3>
   <p class="lead">An hourly market-data pipeline and pricing engine for an in-game economy, delivered as an addon. It rates every listing, says how sure each flip is and why, and checks its own advice against what actually sold.</p>
   <h4>What it does</h4>
@@ -837,7 +876,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 </template>
 
 <template id="d-poe" data-p="p-ember" data-g="poe2">
-  <div class="k">Optimization · After hours</div>
+  <div class="k">Optimization · After hours · 2025 – 2026</div>
   <h3 id="dlg-title">Crafting solver</h3>
   <p class="lead">Give it the item you have and the item you want. It returns the best next action, the expected total cost, a step-by-step plan with expected attempts per loop, a shopping list of currency, and the cost distribution you should budget for.</p>
   <h4>How it works</h4>
@@ -848,7 +887,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 </template>
 
 <template id="d-cs2" data-p="p-dust" data-g="cs2">
-  <div class="k">Machine learning · After hours</div>
+  <div class="k">Machine learning · After hours · Since 2026</div>
   <h3 id="dlg-title">Prediction-market models</h3>
   <p class="lead">Gradient-boosted models price esports matches against live prediction-market prices and trade automatically, generating real passive income. Positions are sized by joint Kelly, and orders go in around the clock as resting maker bids.</p>
   <h4>The pipeline</h4>
@@ -859,7 +898,7 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
 </template>
 
 <template id="d-ij" data-p="p-party" data-g="bubbles">
-  <div class="k">Realtime app · After hours</div>
+  <div class="k">Realtime app · After hours · 2026</div>
   <h3 id="dlg-title">Inside Joke</h3>
   <p class="lead">Group-chat exports in, a live party quiz out. The engine finds what the chat says about the group: who replies slowest, whose catchphrase is whose, who never answers. The host picks about twenty questions and the room plays them on the TV, with phones as controllers.</p>
   <h4>How it works</h4>
@@ -886,7 +925,8 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
     deck: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><rect x="26" y="14" width="80" height="54" rx="4" opacity=".4"/><rect x="20" y="26" width="80" height="54" rx="4" opacity=".7"/><rect x="14" y="38" width="80" height="54" rx="4" fill="rgba(255,255,255,.08)"/><path d="M24 52h40M24 60h24" stroke-width="3"/><path d="M60 84V74M70 84V68M80 84V62" stroke-width="3"/></svg>',
     shield: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M60 8 102 22v34c0 28-18 46-42 56C36 102 18 84 18 56V22Z"/><path d="m40 58 14 14 28-30" stroke-width="3"/></svg>',
     curve: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 108h104M8 108V10" opacity=".5"/><path d="M10 96C30 92 38 40 62 34" stroke-width="3"/><path d="M62 34c14-3 24 8 30 26s10 34 20 38" stroke-width="3"/><path d="M62 34c14-3 26 2 46 6" stroke-dasharray="4 5" opacity=".7"/><circle cx="62" cy="34" r="5" fill="currentColor"/></svg>',
-    coin: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="64" r="40"/><circle cx="60" cy="64" r="30" opacity=".5"/><path d="M38 34 46 12l14 14 14-14 8 22" stroke-width="2.4"/><path d="M50 76c0 5 4 8 10 8s10-3 10-8-4-7-10-8-10-3-10-8 4-8 10-8 10 3 10 8M60 46v6M60 84v6" stroke-width="2.4"/></svg>',
+    doc: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M32 12h40l18 18v78H32Z"/><path d="M72 12v18h18"/><path d="M44 46h34M44 58h34M44 70h22" opacity=".6"/><path d="m46 88 8 8 16-18" stroke-width="2.6"/></svg>',
+coin: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="64" r="40"/><circle cx="60" cy="64" r="30" opacity=".5"/><path d="M38 34 46 12l14 14 14-14 8 22" stroke-width="2.4"/><path d="M50 76c0 5 4 8 10 8s10-3 10-8-4-7-10-8-10-3-10-8 4-8 10-8 10 3 10 8M60 46v6M60 84v6" stroke-width="2.4"/></svg>',
     hex: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M60 6 106 33v54L60 114 14 87V33Z"/><path d="M60 30 84 44v28L60 86 36 72V44Z" opacity=".6"/><path d="M60 6v24M106 33 84 44M106 87 84 72M60 114V86M14 87l22-15M14 33l22 11" opacity=".45"/><circle cx="60" cy="58" r="7" fill="currentColor"/></svg>',
     cross: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="40"/><path d="M60 6v28M60 86v28M6 60h28M86 60h28"/><path d="M34 78 50 66l10 6 24-24" stroke-width="2.6"/><circle cx="84" cy="48" r="4" fill="currentColor"/></svg>',
     bubbles: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 18h56a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H34L20 72V60h-8a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z"/><path d="M52 52h56a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6h-8v12L86 94H52a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z" fill="rgba(255,255,255,.1)"/><path d="M73 66a7 7 0 1 1 9 7c-2 .6-2 2-2 4M80 84v.5" stroke-width="2.8" stroke-linecap="round"/><path d="M22 36h36M22 44h22" opacity=".6"/></svg>'
