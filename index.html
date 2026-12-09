@@ -1,315 +1,1093 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peter Nistrup · Applied AI, obsessively optimized</title>
+<meta name="description" content="Peter Nistrup, Head of AI in Copenhagen. Leadership, strategy and hands-on AI for enterprise clients, plus solvers for games that never asked for one.">
+<meta property="og:title" content="Peter Nistrup · Applied AI, obsessively optimized">
+<meta property="og:description" content="Head of AI in Copenhagen. Leadership, strategy and hands-on AI for enterprise clients.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="preload" href="fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "General Sans"; src: url("fonts/GeneralSans-Variable.woff2") format("woff2-variations"); font-weight: 200 700; font-display: swap; }
 
-  <!-- Global site tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-157138662-1"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+:root {
+  --ink: #0b0c0f; --ink-2: #1e1e1e; --paper: #ffffff; --mist: #f4f4f4;
+  --g900: #3d3d3d; --g700: #666; --g500: #999; --g300: #d0d0d0; --g200: #e4e4e4;
+  --cobalt: #2187f4;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  --pad: clamp(20px, 3.4vw, 48px);
+  --max: 1200px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "General Sans", "Helvetica Neue", Arial, sans-serif; font-weight: 420; font-size: 16px; line-height: 1.5;
+  letter-spacing: .005em; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+img, svg, canvas { display: block; }
+::selection { background: var(--ink); color: #fff; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.wide { padding: 0 var(--pad); }
+:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; border-radius: 6px; }
 
-    gtag('config', 'UA-157138662-1');
-  </script>
+/* ---------- pills ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 99px;
+  font-size: 14px; font-weight: 480; white-space: nowrap; transition: background .25s var(--ease), color .25s var(--ease), border-color .25s, transform .25s var(--ease);
+}
+.pill:active { transform: scale(.97); }
+.pill-light { background: #fff; color: var(--ink); }
+.pill-light:hover { background: #e9e9e9; }
+.pill-ghost { border: 1px solid rgb(255 255 255 / .55); color: #fff; }
+.pill-ghost:hover { background: rgb(255 255 255 / .12); border-color: #fff; }
+.pill-dark { background: var(--ink); color: #fff; }
+.pill-dark:hover { background: var(--g900); }
+.pill-line { border: 1px solid var(--g300); }
+.pill-line:hover { border-color: var(--ink); }
+.pill svg { width: 14px; height: 14px; }
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+/* ---------- top banner + nav ---------- */
+.banner {
+  position: relative; z-index: 60; height: 34px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: #fff; color: var(--ink); font-size: 13px;
+}
+.banner .dot { width: 8px; height: 8px; border-radius: 50%; background: #34c759; box-shadow: 0 0 0 3px rgb(52 199 89 / .2); }
+.banner a { color: var(--g700); transition: color .2s; } .banner a:hover { color: var(--ink); }
+@media (max-width: 600px) { .banner .long { display: none; } }
 
-  <!-- Primary Meta Tags -->
-  <title>Peter Nistrup</title>
-  <meta name="title" content="Peter Nistrup - My Splash Page">
-  <meta name="Author" content="Peter Nistrup">
-  <meta name="description" content="➤ Full time Data Science Consultant & Masters Student. ✍️ Published author & writer on 'Towards Data Science', 'Better Programming' and 'The Startup' ☛ Take a look at my articles on Medium (~2.2k followers, ~450k reads): https://medium.com/@peter.nistrup">
+.nav {
+  position: fixed; top: 34px; left: 0; right: 0; z-index: 50; height: 64px; display: flex; align-items: center; gap: 40px;
+  padding: 0 var(--pad); color: #fff; transition: background .4s var(--ease), color .4s var(--ease), top .4s var(--ease), box-shadow .4s;
+}
+.nav.solid { top: 0; background: rgb(255 255 255 / .82); color: var(--ink); backdrop-filter: saturate(1.6) blur(18px); -webkit-backdrop-filter: saturate(1.6) blur(18px); box-shadow: 0 1px 0 rgb(0 0 0 / .06); }
+.nav.solid.ondark { background: rgb(11 12 15 / .7); color: #fff; box-shadow: 0 1px 0 rgb(255 255 255 / .06); }
+.brand { font-size: 23px; font-weight: 450; letter-spacing: -.045em; }
+.brand i { font-style: italic; font-weight: 380; }
+.nav ul { display: flex; gap: 28px; list-style: none; font-size: 14px; }
+.nav ul a { opacity: .82; transition: opacity .2s; } .nav ul a:hover { opacity: 1; }
+.nav .right { margin-left: auto; display: flex; gap: 10px; }
+.nav .pill { height: 36px; padding: 0 16px; font-size: 13px; }
+.nav.solid:not(.ondark) .pill-ghost { border-color: var(--g300); color: var(--ink); }
+.nav.solid:not(.ondark) .pill-ghost:hover { background: var(--mist); }
+.nav.solid:not(.ondark) .pill-light { background: var(--ink); color: #fff; }
+@media (max-width: 860px) { .nav ul { display: none; } .nav .pill-ghost { display: none; } }
 
-  <!-- Open Graph / Facebook -->
-  <meta property="og:title" content="Peter Nistrup - My Splash Page">
-  <meta property="og:image" content="https://nistrup.github.io/img/bg-image.jpg">
-  <meta property="og:description" content="➤ Full time Data Science Consultant & Masters Student. ✍️ Published author & writer on 'Towards Data Science', 'Better Programming' and 'The Startup' ☛ Take a look at my articles on Medium (~2.2k followers, ~450k reads): https://medium.com/@peter.nistrup">
-  <meta property="og:url" content="https://nistrup.github.io/">
-  <meta property="og:type" content="website">
-  <meta name="image" property="og:image" content="https://nistrup.github.io/img/bg-image.jpg">
+/* ---------- hero ---------- */
+.hero { position: relative; height: calc(100svh - 34px); min-height: 640px; color: #fff; overflow: hidden; background: #0b0c0f; isolation: isolate; }
+.hero canvas, .silk canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+.grain::after {
+  content: ""; position: absolute; inset: -50%; z-index: -1; pointer-events: none; background-image: var(--grain);
+  opacity: .14; mix-blend-mode: overlay; animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 20%{transform:translate(-3%,2%)} 40%{transform:translate(2%,-3%)} 60%{transform:translate(-2%,-1%)} 80%{transform:translate(3%,3%)} 100%{transform:translate(0,0)} }
+.hero-in { position: absolute; inset: auto 0 112px; display: grid; grid-template-columns: 1fr minmax(0, 400px); align-items: end; gap: 40px; padding: 0 var(--pad); }
+.hero h1 { font-size: clamp(44px, 6.6vw, 104px); line-height: .98; font-weight: 340; letter-spacing: -.045em; }
+.hero h1 em { font-style: italic; font-weight: 300; }
+.hero-side p { font-size: 17px; line-height: 1.45; color: rgb(255 255 255 / .86); margin-bottom: 22px; }
+.hero-side .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.ticker { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; display: flex; align-items: center; overflow: hidden; border-top: 1px solid rgb(255 255 255 / .1);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-track { display: flex; gap: 72px; padding-right: 72px; animation: marquee 48s linear infinite; flex-shrink: 0; }
+.ticker span { font-size: 21px; font-weight: 500; letter-spacing: -.03em; color: rgb(255 255 255 / .82); white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; }
+.ticker span small { font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgb(255 255 255 / .62); }
+@keyframes marquee { to { transform: translateX(-100%); } }
+@media (max-width: 860px) { .hero-in { grid-template-columns: 1fr; bottom: 110px; gap: 24px; } }
 
-  <!-- Twitter -->
-  <meta property="twitter:title" content="Peter Nistrup - My Splash Page">
-  <meta property="twitter:image" content="https://nistrup.github.io/img/bg-image.jpg">
-  <meta property="twitter:description" content="➤ Full time Data Science Consultant & Masters Student. ✍️ Published author & writer on 'Towards Data Science', 'Better Programming' and 'The Startup' ☛ Take a look at my articles on Medium (~2.2k followers, ~450k reads): https://medium.com/@peter.nistrup">
-  <meta property="twitter:url" content="https://nistrup.github.io/">
-  <meta property="twitter:card" content="summary_large_image">
+/* ---------- headings with word reveal ---------- */
+.h2 { font-size: clamp(30px, 3.6vw, 48px); line-height: 1.08; font-weight: 400; letter-spacing: -.035em; }
+.h2.center { text-align: center; }
+[data-split] .w { display: inline-block; opacity: .08; filter: blur(10px); transform: translateY(.18em); transition: opacity .9s var(--ease), filter .9s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--i) * 55ms); }
+[data-split].in .w { opacity: 1; filter: none; transform: none; }
+.lede { font-size: 17px; color: var(--g700); max-width: 52ch; }
+.eyebrow { font-size: 12px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; color: var(--g700); }
 
-  <!-- Bootstrap Core CSS -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+.rv { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+.rv.in { opacity: 1; transform: none; }
 
-  <!-- Custom Fonts -->
-  <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
-  <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,700,300italic,400italic,700italic" rel="stylesheet" type="text/css">
-  <link href="vendor/simple-line-icons/css/simple-line-icons.css" rel="stylesheet">
+section { position: relative; }
+.sec { padding: clamp(80px, 11vw, 150px) 0; }
+.sec + .sec { padding-top: 0; }
 
-  <!-- Custom CSS -->
-  <link href="css/stylish-portfolio.min.css" rel="stylesheet">
+/* ---------- art (generated "photography") ---------- */
+.art { position: absolute; inset: 0; overflow: hidden; background: var(--c4, #111); isolation: isolate; }
+.art::before {
+  content: ""; position: absolute; inset: -25%; z-index: -2; filter: blur(40px) saturate(.95) contrast(1.02);
+  background:
+    radial-gradient(38% 46% at var(--x1, 22%) var(--y1, 30%), var(--c1) 0%, transparent 70%),
+    radial-gradient(42% 40% at var(--x2, 78%) var(--y2, 65%), var(--c2) 0%, transparent 72%),
+    radial-gradient(20% 24% at var(--x3, 55%) var(--y3, 18%), var(--c3) 0%, transparent 70%),
+    linear-gradient(var(--a, 115deg), transparent 30%, color-mix(in srgb, var(--c1) 70%, transparent) 46%, transparent 52%, color-mix(in srgb, var(--c2) 60%, transparent) 64%, transparent 74%);
+  animation: drift 22s var(--ease) infinite alternate;
+}
+.art::after { content: ""; position: absolute; inset: -50%; z-index: -1; background-image: var(--grain); opacity: .22; mix-blend-mode: overlay; }
+@keyframes drift { 0% { transform: translate3d(-3%, -2%, 0) scale(1.05) rotate(-2deg); } 100% { transform: translate3d(3%, 2%, 0) scale(1.15) rotate(3deg); } }
+.art .shade { position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 38%, transparent 45%, rgb(0 0 0 / .32)), linear-gradient(180deg, transparent 45%, rgb(0 0 0 / .55)); }
+/* content that sits on an absolutely positioned art layer must paint above it */
+.lab-card > :not(.art), .panel > :not(.art), .closing > .wrap { position: relative; }
+.glyph { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); width: 34%; max-width: 150px; color: #fff; opacity: .95; filter: drop-shadow(0 6px 24px rgb(0 0 0 / .25)); transition: transform 1s var(--ease); }
+.glyph svg { width: 100%; height: auto; overflow: visible; }
+.glyph:has(.logo) { width: 56%; max-width: 250px; filter: drop-shadow(0 10px 30px rgb(0 0 0 / .45)); }
+.glyph .logo { display: block; width: 100%; height: auto; max-height: 128px; object-fit: contain; }
+.glyph .logo.mono { filter: brightness(0) invert(1); }
+.dlg-art .glyph:has(.logo) { width: 150px; }
 
+/* palettes */
+.p-orbit  { --c1: #2c7bf2; --c2: #19c3d9; --c3: #b8d6ff; --c4: #06142b; --a: 120deg; }
+.p-radar  { --c1: #5146e6; --c2: #2fbf71; --c3: #c8b6ff; --c4: #0c0a24; --x1: 70%; --y1: 25%; --x2: 25%; --y2: 70%; }
+.p-sun    { --c1: #ff8d28; --c2: #ffc69e; --c3: #5aa4fe; --c4: #2a1405; --x3: 80%; --y3: 15%; --a: 160deg; }
+.p-matrix { --c1: #05a840; --c2: #0c9fc0; --c3: #e8ffd6; --c4: #031a10; --x1: 70%; --y1: 70%; }
+.p-chat   { --c1: #00c0e8; --c2: #fbd35f; --c3: #f0f6ff; --c4: #032430; --a: 70deg; }
+.p-deck   { --c1: #8d97a8; --c2: #2187f4; --c3: #f1f1f1; --c4: #15171c; --x2: 30%; --y2: 80%; }
+.p-shield { --c1: #8c5a9e; --c2: #565aa8; --c3: #e9d6d2; --c4: #150a1a; --x1: 30%; --y1: 70%; --a: 140deg; }
+.p-curve  { --c1: #b8523f; --c2: #d6a07a; --c3: #f1e0d9; --c4: #1d0907; --x2: 80%; --y2: 30%; --a: 95deg; }
+.p-gold   { --c1: #d9a826; --c2: #8f5017; --c3: #2f8a86; --c4: #1a1205; --x3: 75%; --y3: 75%; --a: 130deg; }
+.p-ember  { --c1: #8f2f26; --c2: #4b3a5c; --c3: #c47a3c; --c4: #110709; --x1: 35%; --y1: 60%; --a: 60deg; }
+.p-dust   { --c1: #e8a14d; --c2: #3c6e9e; --c3: #f6e2bd; --c4: #1b1208; --x2: 75%; --y2: 35%; --a: 175deg; }
+.p-party  { --c1: #b8607e; --c2: #c9a24a; --c3: #5b5c9c; --c4: #140a10; --x3: 25%; --y3: 80%; --a: 30deg; }
+.p-silk   { --c1: #9aa3b5; --c2: #4b5466; --c3: #e6e9ef; --c4: #1a1d24; }
+.p-forest { --c1: #2f6b3a; --c2: #b8582e; --c3: #f2e3c4; --c4: #0d130c; --x1: 18%; --y1: 40%; --x2: 70%; --y2: 30%; --x3: 50%; --y3: 70%; }
+
+/* ---------- carousel ---------- */
+.row-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 40px; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--g300); display: grid; place-items: center; transition: border-color .2s, background .2s; }
+.arrows button:hover { border-color: var(--ink); background: var(--mist); }
+.arrows svg { width: 16px; height: 16px; }
+.track {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(280px, 30vw, 400px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 0 var(--pad) 8px; scroll-padding: 0 var(--pad); scrollbar-width: none; overscroll-behavior-x: contain;
+}
+.track::-webkit-scrollbar { display: none; }
+@media (min-width: 1300px) { .track { padding-left: calc((100vw - var(--max)) / 2 + var(--pad)); scroll-padding-left: calc((100vw - var(--max)) / 2 + var(--pad)); } }
+.card {
+  position: relative; aspect-ratio: 1; border-radius: 6px; overflow: hidden; scroll-snap-align: start; color: #fff; text-align: left; isolation: isolate;
+  transform: translateZ(0);
+}
+.card .cap { position: absolute; left: 22px; right: 22px; bottom: 20px; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; font-weight: 450; }
+.card .cap small { display: block; margin-bottom: 6px; font-size: 11px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; opacity: .7; }
+.card .more { position: absolute; top: 18px; right: 18px; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .16); backdrop-filter: blur(8px); opacity: 0; transform: scale(.8); transition: .35s var(--ease); }
+.card .more svg { width: 14px; height: 14px; }
+.card:hover .more, .card:focus-visible .more { opacity: 1; transform: none; }
+.card:hover .glyph { transform: translate(-50%, -54%) scale(1.06); }
+.card .art::before { animation-duration: 26s; }
+
+/* ---------- scroll-lit statement ---------- */
+.statement { padding: clamp(110px, 15vw, 220px) 0; }
+.statement p { max-width: 980px; margin: 0 auto; text-align: center; font-size: clamp(28px, 3.4vw, 46px); line-height: 1.18; letter-spacing: -.03em; font-weight: 400; }
+.statement .w { color: var(--ink); opacity: var(--o, .18); transition: opacity .25s linear; }
+
+/* ---------- lab (dark) ---------- */
+.lab { background: #0b0c0f; color: #fff; overflow: hidden; }
+.silk { position: relative; height: min(100vh, 860px); min-height: 620px; isolation: isolate; display: grid; place-items: center; overflow: hidden; }
+.silk::before { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, #0b0c0f); z-index: -1; }
+.dots { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.dots i { position: absolute; width: 5px; height: 5px; background: rgb(255 255 255 / .85); transform: translate(-50%, -50%); }
+.dots i.dim { width: 4px; height: 4px; background: rgb(255 255 255 / .4); }
+.probe {
+  position: absolute; z-index: 1; display: flex; align-items: stretch; height: 26px; font-size: 13px; color: var(--ink); transform: translate(10px, -50%);
+  transition: left .9s var(--ease), top .9s var(--ease); pointer-events: none; white-space: nowrap;
+}
+.probe b { width: 26px; background: var(--ink); display: grid; place-items: center; } .probe b::after { content: ""; width: 7px; height: 7px; background: #fff; }
+.probe span { background: #fff; padding: 0 10px 0 8px; display: flex; align-items: center; min-width: 40px; }
+.probe span::after { content: ""; width: 1px; height: 14px; background: var(--ink); margin-left: 2px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.silk-in { position: relative; z-index: 2; text-align: center; padding: 0 var(--pad); }
+.silk-in .lab-mark { font-size: 22px; letter-spacing: -.04em; font-weight: 450; margin-bottom: 18px; color: rgb(255 255 255 / .92); }
+.silk-in .lab-mark span { color: rgb(255 255 255 / .6); }
+.silk-in h2 { font-size: clamp(32px, 3.8vw, 52px); line-height: 1.08; letter-spacing: -.035em; font-weight: 400; margin-bottom: 18px; }
+.silk-in .lab-lede { font-size: 17px; line-height: 1.5; color: rgb(255 255 255 / .82); max-width: 46ch; margin: 0 auto 28px; }
+
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 1040px; margin: 0 auto; padding: 0 var(--pad) clamp(90px, 10vw, 140px); }
+.lab-card { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 5; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; padding: 34px 30px; }
+.lab-card .art .shade { background: linear-gradient(180deg, transparent 30%, rgb(11 12 15 / .25) 55%, #0b0c0f 100%); }
+.lab-card .glyph { top: 34%; width: 30%; }
+.lab-card .glyph:has(.logo) { width: 42%; max-width: 200px; top: 32%; }
+.lab-card h3 { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -.035em; font-weight: 420; }
+.lab-card h3 small { display: block; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: rgb(255 255 255 / .62); font-weight: 550; margin-bottom: 10px; }
+.lab-card p { font-size: 15px; color: rgb(255 255 255 / .78); margin: 12px auto 18px; max-width: 34ch; }
+.lab-card .stats { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.lab-card .stats span { font-size: 12px; padding: 5px 11px; border-radius: 99px; background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(6px); }
+.lab-card .pill { align-self: center; height: 36px; font-size: 13px; }
+@media (max-width: 760px) { .lab-grid { grid-template-columns: 1fr; } .lab-card { aspect-ratio: auto; padding-top: 230px; } .lab-card .glyph { top: 115px; width: 104px; } .lab-card .glyph:has(.logo) { width: 150px; } }
+
+/* ---------- numbers ---------- */
+.nums { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--g200); margin-top: 56px; }
+.num { padding: 34px 28px 38px 0; border-bottom: 1px solid var(--g200); }
+.num:not(:nth-child(3n+1)) { padding-left: 28px; border-left: 1px solid var(--g200); }
+.num .v { font-size: clamp(48px, 5.6vw, 84px); line-height: 1; font-weight: 340; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+.num .v sup { font-size: .42em; vertical-align: .9em; margin-left: 2px; letter-spacing: -.02em; color: var(--g700); }
+.num .l { margin-top: 14px; font-size: 15px; color: var(--g900); max-width: 30ch; }
+.num .l em { font-style: normal; color: var(--g700); }
+@media (max-width: 760px) { .nums { grid-template-columns: 1fr 1fr; } .num, .num:not(:nth-child(3n+1)) { padding: 26px 16px 28px 0; border-left: 0; } .num:nth-child(2n) { padding-left: 16px; border-left: 1px solid var(--g200); } }
+
+/* ---------- tabs ---------- */
+.tabs { display: flex; justify-content: center; margin: 34px auto 28px; }
+.tablist { display: inline-flex; gap: 2px; padding: 4px; border-radius: 99px; background: var(--mist); overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+.tablist button { height: 34px; padding: 0 14px; border-radius: 99px; font-size: 13.5px; color: var(--g700); white-space: nowrap; transition: color .2s, background .3s var(--ease), box-shadow .3s; }
+.tablist button:hover { color: var(--ink); }
+.tablist button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgb(0 0 0 / .08); }
+.stage { position: relative; max-width: 980px; margin: 0 auto; aspect-ratio: 16 / 9.4; border-radius: 6px; overflow: hidden; color: #fff; isolation: isolate; }
+.panel { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 40px; opacity: 0; transition: opacity .8s var(--ease); }
+.panel.on { opacity: 1; z-index: 1; }
+.panel .art .shade { background: radial-gradient(70% 70% at 50% 50%, rgb(0 0 0 / .2), rgb(0 0 0 / .45)); }
+.panel h3 { font-size: clamp(34px, 4.6vw, 64px); font-weight: 380; letter-spacing: -.045em; line-height: 1; }
+.panel .tag { margin-top: 14px; font-size: 16px; opacity: .85; }
+.panel ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px auto 0; max-width: 640px; }
+.panel li { font-size: 13px; padding: 6px 12px; border-radius: 99px; background: rgb(255 255 255 / .13); border: 1px solid rgb(255 255 255 / .18); backdrop-filter: blur(8px); }
+@media (max-width: 760px) { .stage { aspect-ratio: 4 / 5; } }
+
+/* ---------- toolbox ---------- */
+.daily { position: relative; isolation: isolate; overflow: hidden; margin-top: 48px; border-radius: 6px; color: #fff; background: #0b0c0f; display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: clamp(28px, 4vw, 48px); }
+.daily > .art { opacity: .6; }
+.daily > :not(.art) { position: relative; }
+.daily .k { font-size: 12px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; color: rgb(255 255 255 / .7); }
+.daily h3 { font-size: clamp(36px, 4vw, 56px); line-height: 1; font-weight: 340; letter-spacing: -.045em; margin: 12px 0 16px; }
+.daily p { font-size: 16px; color: rgb(255 255 255 / .82); max-width: 46ch; }
+.daily p.firm { margin-top: 12px; color: #fff; }
+.term { font: 14.5px/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: rgb(0 0 0 / .42); border: 1px solid rgb(255 255 255 / .14); border-radius: 10px; padding: 16px 20px 18px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.term .bar { display: flex; gap: 6px; margin-bottom: 12px; } .term .bar i { width: 10px; height: 10px; border-radius: 50%; background: rgb(255 255 255 / .22); }
+.term .dim { color: rgb(255 255 255 / .62); }
+.term .ok { color: #6cd67d; }
+.term .cur { display: inline-block; width: 8px; height: 1.05em; background: #fff; vertical-align: -.15em; animation: blink 1s steps(1) infinite; }
+.stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--g200); margin-top: 12px; }
+.sg { padding: 28px 28px 32px 0; border-bottom: 1px solid var(--g200); }
+.sg:not(:nth-child(3n+1)) { padding-left: 28px; border-left: 1px solid var(--g200); }
+.sg h3 { font-size: 12px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; color: var(--g700); }
+.sg ul { list-style: none; margin-top: 16px; display: grid; gap: 6px; }
+.sg li { font-size: 19px; line-height: 1.4; letter-spacing: -.015em; }
+.sg li em { font-style: normal; font-size: 13px; letter-spacing: 0; color: var(--g700); margin-left: 6px; }
+@media (max-width: 900px) { .daily { grid-template-columns: 1fr; } .stack-grid { grid-template-columns: 1fr 1fr; } .sg, .sg:not(:nth-child(3n+1)) { padding: 24px 16px 26px 0; border-left: 0; } .sg:nth-child(2n) { padding-left: 16px; border-left: 1px solid var(--g200); } }
+@media (max-width: 520px) { .stack-grid { grid-template-columns: 1fr; } .sg:nth-child(2n) { padding-left: 0; border-left: 0; } }
+
+/* ---------- under construction ---------- */
+.wip { position: fixed; left: 20px; bottom: 20px; z-index: 70; display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 40px); padding: 7px 7px 7px 7px; border-radius: 99px; background: #fff; color: var(--ink); font-size: 13.5px; line-height: 1.35; box-shadow: 0 10px 30px rgb(0 0 0 / .14), 0 0 0 1px rgb(0 0 0 / .05); transform: translateY(calc(100% + 30px)); opacity: 0; transition: transform .6s var(--ease), opacity .6s var(--ease); }
+.wip.in { transform: none; opacity: 1; }
+.wip[hidden] { display: none; }
+.wip .tape { flex: none; width: 30px; height: 30px; border-radius: 50%; background: repeating-linear-gradient(-45deg, #f2c200 0 5px, #1e1e1e 5px 10px); }
+.wip p b { font-weight: 560; }
+.wip button { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--mist); color: var(--g900); cursor: pointer; transition: background .2s; }
+.wip button:hover { background: var(--g200); }
+.wip button svg { width: 12px; height: 12px; }
+.wip { view-transition-name: wip; }
+.wip .more, .wip .wip-foot { display: none; }
+/* first visit: a centred card that folds into the pill above */
+.wip.big { left: 50%; top: 50%; bottom: auto; width: min(460px, calc(100vw - 32px)); max-width: none; flex-direction: column; align-items: stretch; gap: 0; padding: 0; border-radius: 22px; overflow: hidden; cursor: pointer; font-size: 15.5px; line-height: 1.55; color: var(--g700); box-shadow: 0 30px 80px rgb(0 0 0 / .3), 0 0 0 1px rgb(0 0 0 / .05); transform: translate(-50%, -46%); }
+.wip.big.in { transform: translate(-50%, -50%); }
+.wip.big .tape { width: auto; height: 14px; border-radius: 0; background: repeating-linear-gradient(-45deg, #f2c200 0 12px, #1e1e1e 12px 24px); }
+.wip.big p { padding: 30px 30px 0; }
+.wip.big p b { display: block; margin-bottom: 10px; font-size: 30px; line-height: 1.1; letter-spacing: -.025em; color: var(--ink); }
+.wip.big .more { display: inline; }
+.wip.big .wip-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 30px 26px; font-size: 13px; color: var(--g500); }
+.wip .go { width: auto; height: auto; padding: 11px 20px; border-radius: 99px; background: var(--ink); color: #fff; font: inherit; font-size: 13.5px; font-weight: 500; }
+.wip .go:hover { background: var(--g900); }
+.wip.big .x { display: none; }
+::view-transition-group(wip) { animation-duration: .6s; animation-timing-function: var(--ease); }
+::view-transition-old(root) { animation: none; opacity: 0; }
+::view-transition-new(root) { animation: none; }
+@media (prefers-reduced-motion: reduce) { .wip { transition: none; } }
+
+/* ---------- journey ---------- */
+.journey { display: grid; grid-template-columns: 320px 1fr; gap: 64px; }
+.journey .sticky { position: sticky; top: 110px; align-self: start; }
+.roles { list-style: none; border-top: 1px solid var(--g200); }
+.roles li { display: grid; grid-template-columns: 120px 1fr auto; gap: 24px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--g200); transition: padding .4s var(--ease); }
+.roles li:hover { padding-left: 10px; }
+.roles .yr { font-size: 14px; color: var(--g700); font-variant-numeric: tabular-nums; }
+.roles .t { font-size: 20px; letter-spacing: -.02em; font-weight: 480; line-height: 1.3; }
+.roles .t span { display: block; margin-top: 4px; font-size: 15px; letter-spacing: 0; font-weight: 420; color: var(--g700); }
+.roles .org { text-align: right; align-self: center; }
+.roles .org img { display: inline-block; height: var(--h, 22px); width: auto; max-width: 150px; filter: grayscale(1); opacity: .72; transition: filter .4s var(--ease), opacity .4s var(--ease); }
+.roles li:hover .org img, .roles li.now .org img { filter: none; opacity: 1; }
+.roles li.now .yr { color: var(--ink); font-weight: 550; }
+.roles li.now .yr::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #34c759; margin-right: 8px; vertical-align: 1px; }
+.roles .t .ladder { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--g700); }
+.ladder b { font-weight: 420; }
+.ladder b + b::before { content: "→"; margin: 0 7px; color: var(--g300); }
+.edu { margin-top: 40px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.edu .edu-logos { display: flex; align-items: center; gap: 22px; height: 46px; margin-bottom: 18px; }
+.edu .edu-logo { display: block; height: var(--h); width: auto; max-width: 100%; }
+.edu > div > .edu-logo { margin-bottom: 18px; }
+.edu .edu-logos .edu-logo { margin: 0; }
+.edu .edu-logo.dark { filter: brightness(0); }
+.edu div { padding: 20px; border-radius: 6px; background: var(--mist); }
+.edu b { display: block; font-weight: 520; font-size: 15px; letter-spacing: -.01em; line-height: 1.35; }
+.edu span { display: block; font-size: 13px; color: var(--g700); margin-top: 6px; }
+@media (max-width: 900px) { .journey { grid-template-columns: 1fr; gap: 32px; } .journey .sticky { position: static; } .roles li { grid-template-columns: 1fr; gap: 6px; } .roles .org { text-align: left; } .edu { grid-template-columns: 1fr; } }
+
+/* ---------- talks & writing ---------- */
+.talks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 48px; }
+.talk { position: relative; border-radius: 6px; padding: 24px; min-height: 260px; display: flex; flex-direction: column; justify-content: space-between; background: var(--mist); transition: background .3s, transform .5s var(--ease); }
+.talk:hover { background: #ececec; }
+.talk .k { font-size: 12px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; color: var(--g700); }
+.talk h3 { font-size: 21px; line-height: 1.3; letter-spacing: -.025em; font-weight: 460; margin-top: 14px; }
+.talk p { font-size: 14px; color: var(--g700); margin-top: 10px; }
+.talk .go { margin-top: 24px; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
+.articles { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--g200); }
+.articles a { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--g200); font-size: 16px; letter-spacing: -.01em; transition: padding .35s var(--ease); }
+.articles a:hover { padding-left: 8px; }
+.articles a span { color: var(--g700); font-size: 13px; white-space: nowrap; }
+@media (max-width: 900px) { .talks { grid-template-columns: 1fr 1fr; } .articles { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .talks { grid-template-columns: 1fr; } }
+
+/* ---------- principles ---------- */
+.principles { background: var(--mist); }
+.pr-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
+.pr { background: #fff; border-radius: 6px; padding: 26px 24px 26px; display: flex; flex-direction: column; min-height: 340px; }
+.pr .n { font-size: 54px; line-height: 1; font-weight: 300; letter-spacing: -.05em; color: #8f8f8f; font-variant-numeric: tabular-nums; }
+.pr h3 { margin-top: auto; padding-top: 40px; font-size: 21px; line-height: 1.3; font-weight: 480; letter-spacing: -.025em; }
+.pr p { font-size: 14.5px; color: var(--g700); margin-top: 10px; }
+.pr .seen { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--g200); font-size: 12.5px; color: var(--g900); }
+.pr .seen b { font-weight: 550; letter-spacing: .08em; text-transform: uppercase; font-size: 11px; color: var(--g700); margin-right: 6px; }
+@media (max-width: 1000px) { .pr-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .pr-grid { grid-template-columns: 1fr; } .pr { min-height: 0; } }
+
+/* ---------- closing ---------- */
+.closing { position: relative; color: #fff; isolation: isolate; overflow: hidden; padding: clamp(90px, 10vw, 140px) 0 120px; background: #0b0c0f; }
+.closing > .art { -webkit-mask: linear-gradient(#000 55%, transparent); mask: linear-gradient(#000 55%, transparent); }
+.closing > .art::before { filter: blur(60px) saturate(1.2); }
+.closing-head { display: grid; grid-template-columns: 1fr minmax(0, 360px); gap: 40px; align-items: end; margin-bottom: 40px; }
+.closing-head p { color: rgb(255 255 255 / .78); font-size: 15px; }
+.cta-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 12px; }
+.cta { position: relative; border-radius: 6px; min-height: 280px; padding: 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; transition: transform .5s var(--ease); }
+.cta:hover { transform: translateY(-4px); }
+.cta h3 { font-size: clamp(28px, 2.6vw, 38px); font-weight: 420; letter-spacing: -.035em; line-height: 1.05; }
+.cta h3 small { display: block; font-size: 15px; letter-spacing: 0; font-weight: 420; margin-top: 10px; opacity: .7; }
+.cta .arr { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: transform .4s var(--ease); }
+.cta:hover .arr { transform: translateX(4px); }
+.cta .arr svg { width: 16px; height: 16px; }
+.cta-a { background: #f4f4f4; color: var(--ink); } .cta-a .arr { background: var(--ink); color: #fff; }
+.cta-b { background: rgb(255 255 255 / .1); border: 1px solid rgb(255 255 255 / .14); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); } .cta-b .arr { background: #fff; color: var(--ink); }
+@media (max-width: 760px) { .closing-head, .cta-grid { grid-template-columns: 1fr; } .cta { min-height: 200px; } }
+
+footer { background: #0b0c0f; color: #fff; overflow: hidden; }
+.foot-grid { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 32px; padding-top: 64px; }
+.foot-grid h4 { font-size: 12px; font-weight: 500; color: rgb(255 255 255 / .62); margin-bottom: 14px; }
+.foot-grid ul { list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.foot-grid ul a { color: rgb(255 255 255 / .82); transition: color .2s; } .foot-grid ul a:hover { color: #fff; }
+.foot-grid .brand { font-size: 30px; }
+.foot-grid .tag { font-size: 13px; color: rgb(255 255 255 / .6); margin: 8px 0 20px; max-width: 26ch; }
+.foot-grid .copy { font-size: 12px; color: rgb(255 255 255 / .62); margin-top: 22px; }
+.giant { font-size: clamp(120px, 24vw, 380px); line-height: .78; letter-spacing: -.07em; font-weight: 400; text-align: center; color: rgb(255 255 255 / .05); margin-top: 60px; user-select: none; white-space: nowrap; transform: translateY(12%); }
+.giant i { font-style: italic; font-weight: 340; }
+@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; } }
+
+/* ---------- dialog ---------- */
+dialog { margin: auto; width: min(780px, calc(100vw - 24px)); max-height: calc(100svh - 24px); border: 0; border-radius: 14px; padding: 0; color: var(--ink); background: #fff; overflow: hidden auto; box-shadow: 0 30px 80px rgb(0 0 0 / .35); overscroll-behavior: contain; }
+dialog::backdrop { background: rgb(11 12 15 / .6); backdrop-filter: blur(6px); }
+dialog[open] { animation: pop .5s var(--ease); }
+dialog[open]::backdrop { animation: fade .4s var(--ease); }
+@keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+@keyframes fade { from { opacity: 0; } }
+.dlg-art { position: relative; height: 240px; color: #fff; }
+.dlg-art .glyph { width: 110px; top: 50%; }
+.dlg-art .x { position: absolute; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: 50%; background: rgb(255 255 255 / .18); backdrop-filter: blur(8px); display: grid; place-items: center; color: #fff; z-index: 2; }
+.dlg-art .x:hover { background: rgb(255 255 255 / .3); }
+.dlg-art .x svg { width: 14px; height: 14px; }
+.dlg-body { padding: 32px clamp(22px, 4vw, 44px) 40px; }
+.dlg-body .k { font-size: 12px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; color: var(--g700); }
+.dlg-body h3 { font-size: clamp(28px, 3.4vw, 40px); line-height: 1.05; letter-spacing: -.04em; font-weight: 420; margin: 10px 0 14px; }
+.dlg-body .lead { font-size: 17.5px; line-height: 1.5; color: var(--g900); }
+.dlg-body h4 { font-size: 12px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; color: var(--g700); margin: 30px 0 12px; }
+.dlg-body ul.pts { list-style: none; display: grid; gap: 10px; }
+.dlg-body ul.pts li { position: relative; padding-left: 22px; font-size: 15.5px; color: var(--g900); }
+.dlg-body ul.pts li::before { content: ""; position: absolute; left: 0; top: .7em; width: 10px; height: 1px; background: var(--ink); }
+.dlg-body .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.dlg-body .chips span { font-size: 13px; padding: 5px 11px; border-radius: 99px; background: var(--mist); }
+.dlg-body .opt { margin-top: 30px; padding: 20px 22px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 15.5px; line-height: 1.5; }
+.dlg-body .opt b { display: block; font-size: 11px; font-weight: 550; letter-spacing: .1em; text-transform: uppercase; color: rgb(255 255 255 / .55); margin-bottom: 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-split] .w, .rv { opacity: 1; filter: none; transform: none; }
+}
+</style>
 </head>
+<body>
 
-<body id="page-top">
+<div class="banner"><span class="dot" aria-hidden="true"></span><span class="long">AI teams grown from 3 to 20, twice. The second in under two years.</span><a href="cv.html">Read the CV →</a></div>
 
-  <!-- Navigation -->
-  <a class="menu-toggle rounded" href="#">
-    <i class="fas fa-bars"></i>
-  </a>
-  <nav id="sidebar-wrapper">
-    <ul class="sidebar-nav">
-      <li class="sidebar-brand">
-        <a class="js-scroll-trigger" href="#page-top">TOP OF THE MORNING</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a class="js-scroll-trigger" href="#page-top">Home</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a class="js-scroll-trigger" href="#about">About</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a class="js-scroll-trigger" href="#services">Skillz</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a class="js-scroll-trigger" href="#portfolio">Articles</a>
-      </li>
-      <li class="sidebar-nav-item">
-        <a class="js-scroll-trigger" href="#contact">Contact</a>
-      </li>
-    </ul>
-  </nav>
+<nav class="nav" id="nav" aria-label="Main">
+  <a href="#top" class="brand" aria-label="Peter Nistrup, home">nist<i>r</i>up</a>
+  <ul>
+    <li><a href="#journey">Journey</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#writing">Writing</a></li>
+    <li><a href="#stack">Toolbox</a></li>
+    <li><a href="#lab">Lab</a></li>
+  </ul>
+  <div class="right">
+    <a class="pill pill-ghost" href="cv.html">CV</a>
+    <a class="pill pill-light" href="https://www.linkedin.com/in/peter-nistrup/" target="_blank" rel="noopener">Get in touch</a>
+  </div>
+</nav>
 
-  <!-- Header -->
-  <header class="masthead d-flex">
-    <div class="container">
-      <h1 class="mb-1 text-light">Peter Nistrup</h1>
-      <h3 class="mb-3 text-light">Data Science Consultant</h3>
-      <a class="btn btn-xl btn-light js-scroll-trigger" href="#about">Find Out More</a>
+<!-- ================= HERO ================= -->
+<header class="hero grain" id="top">
+  <canvas id="hero-gl" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <div>
+      <h1>Applied AI,<br><em>obsessively</em> optimized</h1>
     </div>
-    <div class="overlay"></div>
-  </header>
-
-  <!-- About -->
-  <section class="content-section bg-light" id="about">
-    <div class="container text-center">
-      <div class="row">
-        <div class="col-lg-10 mx-auto">
-          <h2 class="mb-5">About me</h2>
-          <p class="lead mb-5 text-left">
-            Cand. Merc. (mat.) - Masters of Science (M.Sc) in Business Administration and Mathematical Business Economics<br><br>
-
-            Danish GPA: 10.9<br>
-            US GPA: 3.94<br><br>
-
-            Master's Thesis, Grade: 12<br>
-            Title: Generating Alpha with Machines: Applying Artificial Intelligence to Stock-Selection and Portfolio Optimization<br><br>
-
-            Current focus:<br>
-            • Creating intuitive and visual solutions to complex problems.<br>
-            • Interactive visualizations of data migrations, data exploration & mappings.<br>
-            • Natural Language Processing models document classification.<br>
-            • Sales and innovations.<br>
-            • Project management.<br>
-            • Framework development (front-end and back-end).<br><br>
-
-            After almost 9 years in the financial sector I'm now focusing on AI & Machine Learning, Data Science, Data Analysis and Project Management within the life science industry.<br><br>
-
-            ---<br><br>
-
-            ✍️ Author & writer on "Towards Data Science", "Better Programming" and "The Startup"<br>
-            ☛ Take a look at my articles on Medium (~2.5k followers, 600k+ reads): https://medium.com/@peter.nistrup<br><br>
-
-            ---<br><br>
-
-            • A passion for Data Science, Machine Learning and Finance.<br>
-            • Highly ambitious.<br>
-            • Member of Mensa Denmark.
-          </p>
-          <a class="btn btn-dark btn-xl js-scroll-trigger" href="#services">What I Offer</a>
-        </div>
+    <div class="hero-side">
+      <p>I’m Peter Nistrup, Head of AI in Copenhagen. I take AI for pharma and healthcare from the first pitch to production. After hours I write solvers for games that never asked for one.</p>
+      <div class="btns">
+        <a class="pill pill-light" href="#work">See the work</a>
+        <a class="pill pill-ghost" href="cv.html">Download CV</a>
       </div>
     </div>
-  </section>
-
-  <!-- Services -->
-  <section class="content-section bg-primary text-white text-center" id="services">
-    <div class="container">
-      <div class="content-section-heading">
-        <h3 class="text-secondary mb-0">Skillz</h3>
-        <h2 class="mb-5">What I Offer</h2>
-      </div>
-      <div class="row">
-        <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
-          <span class="service-icon rounded-circle mx-auto mb-3">
-            <i class="fas fa-brain"></i>
-          </span>
-          <h4>
-            <strong>Big Brain</strong>
-          </h4>
-          <p class="text-faded mb-0">With an extremely high IQ of at least 70, I can perfom almost any task with variable output quality.</p>
-        </div>
-        <div class="col-lg-3 col-md-6 mb-5 mb-lg-0">
-          <span class="service-icon rounded-circle mx-auto mb-3">
-            <i class="fas fa-code"></i>
-          </span>
-          <h4>
-            <strong>Programming</strong>
-          </h4>
-          <p class="text-faded mb-0">Proficient programming skills enables me to write a hello-world.py script in less than 30min.</p>
-        </div>
-        <div class="col-lg-3 col-md-6 mb-5 mb-md-0">
-          <span class="service-icon rounded-circle mx-auto mb-3">
-            <i class="fas fa-glasses"></i>
-          </span>
-          <h4>
-            <strong>20-20 Vision</strong>
-          </h4>
-          <p class="text-faded mb-0">My glasses enables me to see problems from far away and plan mitigating actions accordingly.</p>
-        </div>
-        <div class="col-lg-3 col-md-6">
-          <span class="service-icon rounded-circle mx-auto mb-3">
-            <i class="fas fa-users"></i>
-          </span>
-          <h4>
-            <strong>Professional</strong>
-          </h4>
-          <p class="text-faded mb-0">Years of conditioning enables me to hide my social awkwardness to great success.</p>
-        </div>
-      </div>
+  </div>
+  <div class="ticker" aria-label="Career and credentials">
+    <div class="ticker-track">
+      <span>Intellishore <small>Head of AI</small></span>
+      <span>BASE life science <small>Head of AI &amp; Automation</small></span>
+      <span>Copenhagen Business School <small>M.Sc. · GPA 10.9</small></span>
+      <span>Danske Bank</span>
+      <span>MIT Sloan <small>AI strategy</small></span>
+      <span>Danske Invest</span>
+      <span>GenAI Zürich <small>Speaker</small></span>
+      <span>Danica Pension</span>
+      <span>Veeva Summit <small>Europe · Boston</small></span>
+      <span>Towards Data Science <small>1.2M+ views</small></span>
+      <span>Mensa Denmark</span>
     </div>
-  </section>
-
-  <!-- Callout -->
-  <section class="callout">
-    <div class="container text-center">
-      <h2 class="mx-auto mb-5">Connect with me on <i>LinkedIn</i> and <i>Twitter</i>!</h2>
-      <a class="btn btn-primary btn-xl" href="https://www.linkedin.com/in/peter-nistrup/">LinkedIn  <i class="fab fa-linkedin"></i></a>
-      <a class="btn btn-primary btn-xl" href="https://twitter.com/PeterNistrup">Twitter  <i class="fab fa-twitter-square"></i></a>
+    <div class="ticker-track" aria-hidden="true">
+      <span>Intellishore <small>Head of AI</small></span>
+      <span>BASE life science <small>Head of AI &amp; Automation</small></span>
+      <span>Copenhagen Business School <small>M.Sc. · GPA 10.9</small></span>
+      <span>Danske Bank</span>
+      <span>MIT Sloan <small>AI strategy</small></span>
+      <span>Danske Invest</span>
+      <span>GenAI Zürich <small>Speaker</small></span>
+      <span>Danica Pension</span>
+      <span>Veeva Summit <small>Europe · Boston</small></span>
+      <span>Towards Data Science <small>1.2M+ views</small></span>
+      <span>Mensa Denmark</span>
     </div>
-  </section>
+  </div>
+</header>
 
-  <!-- Portfolio -->
-  <section class="content-section" id="portfolio">
-    <div class="container">
-      <div class="content-section-heading text-center">
-        <h3 class="text-secondary mb-0">My writing</h3>
-        <h2 class="mb-5">Recently published articles</h2>
-      </div>
-      <div class="row no-gutters">
-        <div class="col-lg-6">
-          <a class="portfolio-item" href="https://towardsdatascience.com/exploring-your-data-with-just-1-line-of-python-4b35ce21a82d">
-            <span class="caption">
-              <span class="caption-content">
-                <h2>Towards Data Science</h2>
-                <p class="mb-0">Exploring your data with just 1 line of Python</p>
-              </span>
-            </span>
-            <img class="img-fluid" src="img/article-1.jpg" alt="">
-          </a>
-        </div>
-        <div class="col-lg-6">
-          <a class="portfolio-item" href="https://towardsdatascience.com/python-tricks-101-what-every-new-programmer-should-know-c512a9787022">
-            <span class="caption">
-              <span class="caption-content">
-                <h2>Towards Data Science</h2>
-                <p class="mb-0">Python tricks 101, what every new programmer should know</p>
-              </span>
-            </span>
-            <img class="img-fluid" src="img/article-2.jpg" alt="">
-          </a>
-        </div>
-        <div class="col-lg-6">
-          <a class="portfolio-item" href="https://medium.com/better-programming/easiest-way-to-use-the-bitmex-api-with-python-fbf66dc38633">
-            <span class="caption">
-              <span class="caption-content">
-                <h2>Better Programming</h2>
-                <p class="mb-0">Retrieving Full Historical Data for Every Cryptocurrency on Binance & BitMex Using the Python API</p>
-              </span>
-            </span>
-            <img class="img-fluid" src="img/article-3.jpg" alt="">
-          </a>
-        </div>
-        <div class="col-lg-6">
-          <a class="portfolio-item" href="https://towardsdatascience.com/7-things-to-quickly-improve-your-data-analysis-in-python-3d434243da7">
-            <span class="caption">
-              <span class="caption-content">
-                <h2>Towards Data Science</h2>
-                <p class="mb-0">7 things to quickly improve your Data Analysis in Python</p>
-              </span>
-            </span>
-            <img class="img-fluid" src="img/article-4.jpg" alt="">
-          </a>
-        </div>
+<main>
+<!-- ================= JOURNEY ================= -->
+<section class="sec" id="journey">
+  <div class="wrap journey">
+    <div class="sticky">
+      <p class="eyebrow">Journey</p>
+      <h2 class="h2" style="margin-top:14px" data-split>From quant finance to Head of AI</h2>
+      <p class="lede rv" style="margin-top:18px">Nine years in finance, then seven building AI for pharma and healthcare.</p>
+      <a class="pill pill-dark rv" href="cv.html" style="margin-top:26px">Full CV <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div>
+      <ol class="roles">
+        <li class="now rv"><span class="yr">2025 – now</span><span class="t">Head of AI<span>Leading the AI practice: generative AI, ML and AI engineering for pharma and healthcare. Grew the team from 3 to 20 since early 2025, and sell the work: pitches, demos, proposals and SOWs.</span></span><span class="org"><img src="img/logos/intellishore.svg" alt="Intellishore" style="--h:36px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2019 – 2025</span><span class="t">Five roles in six years<span>Built the AI &amp; Automation practice from around 3 to 20 people for top-20 pharma clients, and served as employee-elected board member.</span>
+          <span class="ladder"><b>Junior Consultant</b><b>Data Science Consultant</b><b>Senior Data Scientist</b><b>Manager, Data &amp; Analytics</b><b>Head of AI &amp; Automation</b></span></span><span class="org"><img src="img/logos/base.svg" alt="BASE life science" style="--h:34px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2018 – 2019</span><span class="t">Data Management<span>Reference and market data.</span></span><span class="org"><img src="img/logos/danskebank.svg" alt="Danske Bank" style="--h:17px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2015 – 2018</span><span class="t">Student Assistant<span>Asset management.</span></span><span class="org"><img src="img/logos/danskeinvest.svg" alt="Danske Invest" style="--h:17px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2013 – 2015</span><span class="t">Student Assistant<span>Pensions.</span></span><span class="org"><img src="img/logos/danica.svg" alt="Danica Pension" style="--h:19px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2010 – 2013</span><span class="t">Piccolo<span>Making the coffee and watching the trading floor.</span></span><span class="org"><img src="img/logos/seb.svg" alt="SEB" style="--h:22px" loading="lazy"></span></li>
+      </ol>
+      <div class="edu">
+        <div class="rv"><img class="edu-logo" src="img/logos/cbs.svg" alt="Copenhagen Business School" style="--h:46px" loading="lazy"><b>M.Sc. and B.Sc. Mathematical Business Economics</b><span>Copenhagen Business School · 2018 and 2020<br>GPA 10.9 (US 4.0) · thesis on AI for stock selection</span></div>
+        <div class="rv" style="--d:80ms"><div class="edu-logos"><img class="edu-logo" src="img/logos/mitsloan.svg" alt="MIT Sloan School of Management" style="--h:34px" loading="lazy"><img class="edu-logo dark" src="img/logos/cwru.svg" alt="Case Western Reserve University" style="--h:20px" loading="lazy"></div><b>Certifications</b><span>AI: Implications for Business Strategy, MIT Sloan<br>Leadership through Emotional Intelligence</span></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Call to Action -->
-  <section class="content-section bg-primary text-white">
-    <div class="container text-center mb-4">
-      <h2 class="mb-4">The buttons below are impossible to resist...</h2>
-      <a href="https://medium.com/@peter.nistrup" class="btn btn-xl btn-light mr-4">Read my articles on Medium  <i class="fab fa-medium"></i></a>
-      <a href="https://twitter.com/PeterNistrup" class="btn btn-xl btn-light mr-4">Follow me on Twitter  <i class="fab fa-twitter-square"></i></a>
+<!-- ================= NUMBERS ================= -->
+<section class="sec" aria-labelledby="nums-h">
+  <div class="wrap">
+    <div class="row-head" style="margin-bottom:0">
+      <h2 class="h2" id="nums-h" data-split>By the numbers.</h2>
+      <p class="lede rv" style="max-width:40ch">Some of these are career milestones. Some show exactly how far the optimizing goes.</p>
     </div>
-    <div class="container text-center">
-        <a href="https://www.linkedin.com/in/peter-nistrup/" class="btn btn-xl btn-light mr-4">Connect with me on LinkedIn  <i class="fab fa-linkedin"></i></a>
-        <a href="https://github.com/nistrup" class="btn btn-xl btn-light mr-4">Look at my stuff on GitHub  <i class="fab fa-github-square"></i></a>
+    <div class="nums">
+      <div class="num rv"><div class="v"><span data-count="3">3</span>→<span data-count="20">20</span><sup>×2</sup></div><div class="l">Two AI practices grown from 3 to 20 people, the second time faster. <em>Next stop: 50.</em></div></div>
+      <div class="num rv" style="--d:80ms"><div class="v"><span data-count="7">7</span></div><div class="l">years shipping AI in regulated pharma, for top 20 companies in Europe and the US.</div></div>
+      <div class="num rv" style="--d:160ms"><div class="v"><span data-count="770">770</span><sup>+</sup></div><div class="l">architecture decisions written down for one product.</div></div>
+      <div class="num rv"><div class="v">~<span data-count="3400">3,400</span></div><div class="l">automated checks in a World of Warcraft addon. <em>Gold is a KPI.</em></div></div>
+      <div class="num rv" style="--d:80ms"><div class="v"><span data-count="8">8</span></div><div class="l">production models behind one Counter-Strike trading bot.</div></div>
+      <div class="num rv" style="--d:160ms"><div class="v"><span data-count="1.2">1.2</span><sup>M+</sup></div><div class="l">views on Medium, from back when Python tricks were the hot topic.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPERTISE ================= -->
+<section class="sec" id="expertise">
+  <div class="wrap">
+    <h2 class="h2 center" data-split>Deep in regulated pharma,<br>where every claim needs a source</h2>
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Areas of expertise">
+        <button role="tab" aria-selected="true" aria-controls="t1" id="b1">Commercial</button>
+        <button role="tab" aria-selected="false" aria-controls="t2" id="b2" tabindex="-1">Medical &amp; regulatory</button>
+        <button role="tab" aria-selected="false" aria-controls="t3" id="b3" tabindex="-1">R&amp;D intelligence</button>
+        <button role="tab" aria-selected="false" aria-controls="t4" id="b4" tabindex="-1">Forecasting</button>
+        <button role="tab" aria-selected="false" aria-controls="t5" id="b5" tabindex="-1">Quant finance</button>
       </div>
-  </section>
-
-  <!-- Map -->
-  <section id="contact" class="map">
-    <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2244.059929165667!2d12.49790831622498!3d55.77483099775976!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46524e69f20acd15%3A0xdd46e546dede71d5!2sBASE%20life%20science!5e0!3m2!1sen!2sdk!4v1580206290910!5m2!1sen!2sdk"></iframe>
-    <br />
-    <small>
-      <a href="https://goo.gl/maps/C3sGGKnEsHpTFiPZ9"></a>
-    </small>
-  </section>
-
-  <!-- Footer -->
-  <footer class="footer text-center">
-    <div class="container">
-      <ul class="list-inline mb-5">
-        <li class="list-inline-item">
-          <a class="social-link rounded-circle text-white mr-3" href="https://medium.com/@peter.nistrup">
-            <i class="fab fa-medium"></i>
-          </a>
-        </li>
-        <li class="list-inline-item">
-          <a class="social-link rounded-circle text-white mr-3" href="https://twitter.com/PeterNistrup">
-            <i class="fab fa-twitter-square"></i>
-          </a>
-        </li>
-        <li class="list-inline-item">
-          <a class="social-link rounded-circle text-white mr-3" href="https://www.linkedin.com/in/peter-nistrup/">
-            <i class="fab fa-linkedin"></i>
-          </a>
-        </li>
-        <li class="list-inline-item">
-          <a class="social-link rounded-circle text-white mr-3" href="https://github.com/nistrup">
-            <i class="fab fa-github-square"></i>
-          </a>
-        </li>
-      </ul>
-      <p class="text-muted small mb-0">Copyright &copy; Peter Nistrup 2020</p>
     </div>
-  </footer>
+    <div class="stage rv">
+      <div class="panel on" role="tabpanel" id="t1" aria-labelledby="b1"><div class="art p-orbit" style="--a:200deg"><div class="shade"></div></div>
+        <div><h3>Customer engagement</h3><p class="tag">Copilots for field and key-account teams</p>
+        <ul><li>Customer 360 copilots</li><li>Next-best-action</li><li>Dynamic segmentation</li><li>Pre-call briefings</li><li>Debriefs from transcripts</li><li>Field-force effectiveness</li></ul></div></div>
+      <div class="panel" role="tabpanel" id="t2" aria-labelledby="b2" hidden><div class="art p-shield"><div class="shade"></div></div>
+        <div><h3>Content &amp; compliance</h3><p class="tag">Faster MLR review, with every claim traced to its source</p>
+        <ul><li>AI-assisted MLR review</li><li>Claim-level traceability</li><li>Compliant content generation</li><li>Clinical trial file classification</li><li>Built into Veeva &amp; Salesforce</li></ul></div></div>
+      <div class="panel" role="tabpanel" id="t3" aria-labelledby="b3" hidden><div class="art p-radar"><div class="shade"></div></div>
+        <div><h3>Market intelligence</h3><p class="tag">Daily signals from regulators, trials and competitors</p>
+        <ul><li>Trials, publications &amp; congress signals</li><li>Regulatory monitoring</li><li>Competitor tiering</li><li>Hybrid semantic search</li><li>Executive digests</li></ul></div></div>
+      <div class="panel" role="tabpanel" id="t4" aria-labelledby="b4" hidden><div class="art p-curve"><div class="shade"></div></div>
+        <div><h3>Forecasting</h3><p class="tag">Models that know why the curve moved</p>
+        <ul><li>Drivers-based ML</li><li>Launch → competition → LOE</li><li>Sales erosion</li><li>Scenario planning</li><li>Next-best-action</li></ul></div></div>
+      <div class="panel" role="tabpanel" id="t5" aria-labelledby="b5" hidden><div class="art p-silk"><div class="shade"></div></div>
+        <div><h3>Quant finance</h3><p class="tag">Before pharma</p>
+        <ul><li>Nine years in banking, pensions &amp; asset management</li><li>ML for stock selection</li><li>Portfolio optimization</li><li>Algorithmic trading &amp; HFT simulation</li></ul></div></div>
+    </div>
+  </div>
+</section>
 
-  <!-- Scroll to Top Button-->
-  <a class="scroll-to-top rounded js-scroll-trigger" href="#page-top">
-    <i class="fas fa-angle-up"></i>
-  </a>
+<!-- ================= WORK ================= -->
+<section class="sec" id="work">
+  <div class="wrap row-head">
+    <h2 class="h2" data-split>Selected work.</h2>
+    <div class="arrows">
+      <button type="button" data-scroll="-1" aria-label="Previous projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button type="button" data-scroll="1" aria-label="Next projects"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 3 5 5-5 5"/></svg></button>
+    </div>
+  </div>
+  <div class="track" id="track">
+    <button class="card rv" data-open="d-oneview"><div class="art p-orbit"><div class="glyph" data-g="orbit"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>ONE View · Pharma</small>An AI companion that gives account teams one view of everything</span></button>
+    <button class="card rv" style="--d:80ms" data-open="d-ci"><div class="art p-radar"><div class="glyph" data-g="radar"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Competitive intelligence · R&amp;D</small>A platform that watches the FDA, EMA and PubMed for strategy teams</span></button>
+    <button class="card rv" style="--d:160ms" data-open="d-hub"><div class="art p-sun"><div class="glyph" data-g="sun"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Actionable Hub · Personal AI</small>A chief of staff that drafts everything and sends nothing</span></button>
+    <button class="card rv" style="--d:240ms" data-open="d-xsell"><div class="art p-matrix"><div class="glyph" data-g="matrix"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Cross-sell platform · Internal</small>Which proven AI case belongs at which client, as a single matrix</span></button>
+    <button class="card rv" data-open="d-cwyd"><div class="art p-chat"><div class="glyph" data-g="chat"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Chat with your data · Analytics</small>Ask a spreadsheet anything and get SQL, a chart and a straight answer</span></button>
+    <button class="card rv" data-open="d-deck"><div class="art p-deck"><div class="glyph" data-g="deck"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Client-deck skill · Claude</small>Meeting decks built in house style from a single prompt</span></button>
+    <button class="card rv" data-open="d-content"><div class="art p-shield"><div class="glyph" data-g="shield"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Agentic content · Medical</small>Pharma marketing content that cites its sources and revises itself</span></button>
+    <button class="card rv" data-open="d-forecast"><div class="art p-curve"><div class="glyph" data-g="curve"></div><div class="shade"></div></div><span class="more"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg></span><span class="cap"><small>Forecasting · Commercial</small>Forecasts that still hold when a competitor launches or exclusivity ends</span></button>
+  </div>
+</section>
 
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- ================= WRITING & TALKS ================= -->
+<section class="sec" id="writing">
+  <div class="wrap">
+    <div class="row-head" style="margin-bottom:0">
+      <h2 class="h2" data-split>On stage and on the page.</h2>
+      <a class="pill pill-line rv" href="https://medium.com/@peter.nistrup" target="_blank" rel="noopener">All articles ↗</a>
+    </div>
+    <div class="talks">
+      <div class="talk rv"><div><div class="k">GenAI Zürich · 2026</div><h3>The Agentic Future of Customer Engagement in Pharma</h3><p>Copilots that lead with priorities and next-best actions.</p></div></div>
+      <div class="talk rv" style="--d:80ms"><div><div class="k">Veeva Summit · Europe &amp; Boston</div><h3>Embedding GenAI in Veeva Vault</h3><p>Two Innovation Theater sessions, and both ran out of headsets.</p></div></div>
+      <div class="talk rv" style="--d:160ms"><div><div class="k">Webinar · 2026</div><h3>Drivers-based ML forecasting</h3><p>Why analogue-based forecasts break, and one engine that holds from launch to loss of exclusivity.</p></div></div>
+      <a class="talk rv" style="--d:240ms" href="https://medium.com/@peter.nistrup" target="_blank" rel="noopener"><div><div class="k">Medium · Towards Data Science</div><h3>1.2M+ views on data science and Python</h3><p>Tutorials and Python tricks that people still find years later.</p></div><span class="go">Read on Medium ↗</span></a>
+    </div>
+    <div class="articles rv">
+      <a href="https://towardsdatascience.com/exploring-your-data-with-just-1-line-of-python-4b35ce21a82d" target="_blank" rel="noopener">Exploring your data with just 1 line of Python <span>Towards Data Science ↗</span></a>
+      <a href="https://towardsdatascience.com/python-tricks-101-what-every-new-programmer-should-know-c512a9787022" target="_blank" rel="noopener">Python tricks 101: what every new programmer should know <span>Towards Data Science ↗</span></a>
+      <a href="https://medium.com/better-programming/easiest-way-to-use-the-bitmex-api-with-python-fbf66dc38633" target="_blank" rel="noopener">Full historical data for every crypto on Binance &amp; BitMEX <span>Better Programming ↗</span></a>
+      <a href="https://towardsdatascience.com/7-things-to-quickly-improve-your-data-analysis-in-python-3d434243da7" target="_blank" rel="noopener">7 things to quickly improve your data analysis in Python <span>Towards Data Science ↗</span></a>
+    </div>
+  </div>
+</section>
 
-  <!-- Plugin JavaScript -->
-  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+<!-- ================= TOOLBOX ================= -->
+<section class="sec" id="stack" style="padding-bottom: clamp(40px, 6vw, 80px)">
+  <div class="wrap">
+    <div class="row-head" style="margin-bottom:0">
+      <h2 class="h2" data-split>The toolbox.</h2>
+      <p class="lede rv" style="max-width:44ch">What I reach for, from the first prototype to production in a client’s cloud.</p>
+    </div>
+    <div class="daily rv">
+      <div class="art p-deck"></div>
+      <div>
+        <div class="k">Daily driver</div>
+        <h3>Claude Code</h3>
+        <p>Agentic coding has changed how fast an experienced engineer can take a product to market, and I use it every day.</p>
+        <p class="firm">It hasn’t changed who’s accountable. I still own the architecture, the design and every decision that ships, and the fundamentals still decide whether a system survives production. Claude writes a lot of the code. It doesn’t make the calls.</p>
+      </div>
+      <div class="term" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="dim">~/projects/poe2-solver</div>
+        <div>❯ claude “propose a faster policy”</div>
+        <div class="ok">✓ 3 options drafted</div>
+        <div class="dim">  waiting for your review</div>
+        <div>❯ <span class="cur"></span></div>
+      </div>
+    </div>
+    <div class="stack-grid">
+      <div class="sg rv"><h3>AI &amp; agents</h3><ul><li>Claude Code</li><li>Claude API &amp; MCP</li><li>Azure OpenAI</li><li>LangGraph</li><li>RAG with pgvector</li></ul></div>
+      <div class="sg rv" style="--d:80ms"><h3>Languages</h3><ul><li>Python</li><li>TypeScript</li><li>SQL</li><li>Rust<em>with some help from Claude</em></li><li>Lua<em>for World of Warcraft</em></li></ul></div>
+      <div class="sg rv" style="--d:160ms"><h3>Product engineering</h3><ul><li>React</li><li>Next.js</li><li>Vite &amp; Tailwind</li><li>FastAPI</li><li>Node.js</li></ul></div>
+      <div class="sg rv"><h3>Data &amp; ML</h3><ul><li>PostgreSQL</li><li>DuckDB</li><li>Polars &amp; Pandas</li><li>XGBoost &amp; LightGBM</li><li>Supabase</li></ul></div>
+      <div class="sg rv" style="--d:80ms"><h3>Cloud &amp; infrastructure</h3><ul><li>Azure</li><li>AWS</li><li>GCP</li><li>Bicep &amp; Terraform</li><li>Docker</li></ul></div>
+      <div class="sg rv" style="--d:160ms"><h3>Platforms &amp; hosting</h3><ul><li>Veeva Vault</li><li>Salesforce</li><li>Microsoft Entra ID</li><li>Vercel</li><li>Cloudflare</li></ul></div>
+    </div>
+  </div>
+</section>
 
-  <!-- Custom scripts for this template -->
-  <script src="js/stylish-portfolio.min.js"></script>
+<!-- ================= STATEMENT ================= -->
+<section class="statement" aria-label="About">
+  <div class="wrap">
+    <p id="lit">I trained in mathematics and finance, moved into machine learning, and never lost the urge to optimize everything. At work that means AI running in production in regulated pharma. After hours it means turning game economies into maths problems and solving them.</p>
+  </div>
+</section>
 
+<!-- ================= LAB ================= -->
+<section class="lab" id="lab">
+  <div class="silk grain">
+    <canvas id="lab-gl" aria-hidden="true"></canvas>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+    <div class="probe" id="probe" aria-hidden="true"><b></b><span id="probe-t"></span></div>
+    <div class="silk-in">
+      <div class="lab-mark">nist<i>r</i>up <span>after hours</span></div>
+      <h2 data-split>Where hyper-optimization<br>goes after work</h2>
+      <p class="lab-lede">A builder at heart. Most evenings end in a side project, and most months end with my Claude Code Max plan at its limit.</p>
+      <a class="pill pill-light" href="#lab-grid">Explore the lab</a>
+    </div>
+  </div>
+
+  <div class="lab-grid" id="lab-grid">
+    <article class="lab-card rv">
+      <div class="art p-gold"><div class="glyph" data-g="wow"></div><div class="shade"></div></div>
+      <h3><small>World of Warcraft</small>Trade Prince</h3>
+      <p>An auction-house addon that rates every flip and shows its arithmetic, then checks its own advice against what actually sold.</p>
+      <div class="stats"><span>Every EU auction house, hourly</span><span>~3,400 automated checks</span></div>
+      <button class="pill pill-light" data-open="d-tp">How it works</button>
+    </article>
+    <article class="lab-card rv" style="--d:100ms">
+      <div class="art p-ember"><div class="glyph" data-g="poe2"></div><div class="shade"></div></div>
+      <h3><small>Path of Exile 2</small>The crafting solver</h3>
+      <p>It treats crafting as a Markov decision process. Give it the item you have and the item you want, and it returns the cheapest route between them.</p>
+      <div class="stats"><span>Rust simulator</span><span>Policy iteration</span><span>Live currency prices</span></div>
+      <button class="pill pill-light" data-open="d-poe">How it works</button>
+    </article>
+    <article class="lab-card rv">
+      <div class="art p-dust"><div class="glyph" data-g="cs2"></div><div class="shade"></div></div>
+      <h3><small>Counter-Strike 2</small>The trading bot</h3>
+      <p>Eight models price every match. The bot sizes each position by Kelly and places orders around the clock.</p>
+      <div class="stats"><span>8 production models</span><span>Joint Kelly sizing</span><span>Kill switch</span></div>
+      <button class="pill pill-light" data-open="d-cs2">How it works</button>
+    </article>
+    <article class="lab-card rv" style="--d:100ms">
+      <div class="art p-party"><div class="glyph" data-g="bubbles"></div><div class="shade"></div></div>
+      <h3><small>Party game</small>Inside Joke</h3>
+      <p>Your group chat becomes a game show. It finds the facts nobody could count by hand, and everyone plays from their phone.</p>
+      <div class="stats"><span>Chat exports in</span><span>Live quiz out</span><span>Under 15 min prep</span></div>
+      <button class="pill pill-light" data-open="d-ij">How it works</button>
+    </article>
+  </div>
+</section>
+
+<!-- ================= LEGACY ================= -->
+<section class="sec principles" id="principles" aria-labelledby="pr-h">
+  <div class="wrap">
+    <div class="row-head" style="margin-bottom:0">
+      <h2 class="h2" id="pr-h" data-split>How I work.</h2>
+      <p class="lede rv" style="max-width:42ch">Four principles that hold whether the system is a regulated pharma platform or a World of Warcraft addon.</p>
+    </div>
+    <div class="pr-grid">
+      <div class="pr rv"><span class="n">01</span><h3>Ship to production</h3><p>The work counts when it runs in the client’s own environment, with compliance, QA and data protection designed in from day one.</p><div class="seen"><b>Seen in</b>ONE View · competitive intelligence · Veeva</div></div>
+      <div class="pr rv" style="--d:80ms"><span class="n">02</span><h3>The AI proposes, people decide</h3><p>Agents draft, rank and recommend. Anything that sends, books, buys or trades has a human approval or a kill switch in front of it.</p><div class="seen"><b>Seen in</b>Actionable Hub · Trade Prince · CS2 bot</div></div>
+      <div class="pr rv" style="--d:160ms"><span class="n">03</span><h3>Measure honestly</h3><p>The LLM never does the arithmetic; code computes every number. Systems grade their own advice and report ranges instead of one flattering estimate.</p><div class="seen"><b>Seen in</b>Chat with your data · CS2 bot · Trade Prince</div></div>
+      <div class="pr rv" style="--d:240ms"><span class="n">04</span><h3>Build the team, write it down</h3><p>Hire for curiosity, coach for ownership, and record every decision that isn’t obvious, so the team can grow without repeating old debates.</p><div class="seen"><b>Seen in</b>Two teams grown from 3 to 20 · 770+ decision records</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing" aria-labelledby="close-h">
+  <div class="art p-forest"></div>
+  <div class="wrap">
+    <div class="closing-head">
+      <h2 class="h2" id="close-h" data-split>Bring me something<br>worth optimizing.</h2>
+      <p class="rv">If you’re putting AI into a regulated workflow, building a team, or stuck on a hard optimization problem, I’d like to hear about it.</p>
+    </div>
+    <div class="cta-grid">
+      <a class="cta cta-a rv" href="https://www.linkedin.com/in/peter-nistrup/" target="_blank" rel="noopener"><h3>Connect on LinkedIn<small>The fastest way to reach me.</small></h3><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="cta cta-b rv" style="--d:100ms" href="cv.html"><h3>Read the CV<small>Two A4 pages, ready to print.</small></h3><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <div class="brand">nist<i>r</i>up</div>
+      <p class="tag">Applied AI, obsessively optimized. Copenhagen, Denmark.</p>
+      <a class="pill pill-light" href="https://www.linkedin.com/in/peter-nistrup/" target="_blank" rel="noopener">Get in touch</a>
+      <p class="copy">© 2026 Peter Nistrup</p>
+    </div>
+    <div><h4>Work</h4><ul><li><a href="#journey">Journey</a></li><li><a href="#expertise">Expertise</a></li><li><a href="#work">Selected work</a></li><li><a href="#stack">Toolbox</a></li><li><a href="cv.html">CV</a></li></ul></div>
+    <div><h4>Lab</h4><ul><li><a href="#lab-grid">Trade Prince</a></li><li><a href="#lab-grid">PoE2 solver</a></li><li><a href="#lab-grid">CS2 trading bot</a></li><li><a href="#lab-grid">Inside Joke</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li><a href="https://www.linkedin.com/in/peter-nistrup/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="https://github.com/nistrup" target="_blank" rel="noopener">GitHub</a></li><li><a href="https://medium.com/@peter.nistrup" target="_blank" rel="noopener">Medium</a></li><li><a href="https://twitter.com/PeterNistrup" target="_blank" rel="noopener">X (Twitter)</a></li></ul></div>
+  </div>
+  <div class="giant" aria-hidden="true">nist<i>r</i>up</div>
+</footer>
+
+<!-- ================= PROJECT DETAILS ================= -->
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+
+<template id="d-oneview" data-p="p-orbit" data-g="orbit">
+  <div class="k">ONE View, codename Orbit · Pharma commercial</div>
+  <h3 id="dlg-title">An AI companion for key-account teams</h3>
+  <p class="lead">A governed workspace for a European pharma company’s account teams. It brings CRM activity, key-account plans and sales into one model and puts AI into the account workflow itself.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>Briefs the rep before every interaction: what changed, what’s open, what to raise.</li><li>Drafts the debrief from the conversation afterwards, ready to review and file.</li><li>Tracks the portfolio against objectives across accounts, products and teams.</li><li>Chat over the account, grounded in the same governed data model.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Next.js</span><span>FastAPI</span><span>Postgres</span><span>Ingestion pipelines</span><span>Contract-first OpenAPI</span><span>Entra ID</span><span>Bicep on Azure</span></div>
+  <div class="opt"><b>The optimization bit</b>More than 770 architecture decision records. Every non-obvious choice is written down, so nobody has to rediscover it at 3am.</div>
+</template>
+
+<template id="d-ci" data-p="p-radar" data-g="radar">
+  <div class="k">Competitive intelligence · R&amp;D, BD &amp; strategy</div>
+  <h3 id="dlg-title">Market signals, turned into decisions</h3>
+  <p class="lead">A platform that watches the FDA, EMA, ClinicalTrials.gov, PubMed, company press releases and OpenFDA safety alerts, then explains what each signal means for <em>your</em> pipeline.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>A two-stage LLM pipeline extracts entities, classifies the signal and scores relevance and sentiment.</li><li>Your company, pipeline, competitor tiers and relevance weights put every signal in context.</li><li>A morning briefing, product monitors, coverage analytics and hybrid keyword and vector search.</li><li>An LLM-written weekly digest covering competitor moves, regulatory news, opportunities and recommended actions.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>FastAPI</span><span>Async SQLAlchemy</span><span>Postgres + pgvector</span><span>Azure OpenAI</span><span>React 19</span><span>TanStack Query</span><span>Connector-based ingestion</span></div>
+  <div class="opt"><b>The optimization bit</b>Competitor tiers carry weights, so a phase 3 readout from your closest rival outranks a press release about someone’s new office.</div>
+</template>
+
+<template id="d-hub" data-p="p-sun" data-g="sun">
+  <div class="k">Actionable Hub · Personal AI</div>
+  <h3 id="dlg-title">A chief of staff that drafts everything and sends nothing</h3>
+  <p class="lead">An unattended Claude agent reads my Outlook mail and calendar, Teams, SharePoint and meeting notes at 06:45 on weekdays and every hour after that, decides what actually needs me, and writes it all to one page.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>A morning brief that reads in under five minutes.</li><li>Tasks with drafted replies, each with its reason and source.</li><li>Accept a task and the Hub books a focus block on my calendar, without notifying anyone.</li><li>The agent proposes and I decide. It never sends, replies, books meetings or deletes anything.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Claude skills</span><span>MCP connectors</span><span>Scheduled runs</span><span>Notion databases</span><span>React 19 artifact</span><span>Tailwind</span></div>
+  <div class="opt"><b>The optimization bit</b>The success metric is clearing the day without opening Outlook, Teams or Notion.</div>
+</template>
+
+<template id="d-xsell" data-p="p-matrix" data-g="matrix">
+  <div class="k">Cross-sell platform · Internal</div>
+  <h3 id="dlg-title">Every proven case, against every client</h3>
+  <p class="lead">A matrix with AI cases as rows (grouped into themes) and clients and prospects as columns. Each cell shows whether that case is live there, being pitched, or open territory.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>Filter by theme, case or account to find the next obvious conversation.</li><li>Drag to reorder and nest cases and accounts; the counts always agree.</li><li>Analytics on coverage and white space, plus a guided tour for new colleagues.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Vercel</span><span>SSO</span></div>
+  <div class="opt"><b>The optimization bit</b>It turns “didn’t we build that for someone already?” into a lookup.</div>
+</template>
+
+<template id="d-cwyd" data-p="p-chat" data-g="chat">
+  <div class="k">Chat with your data · Analytics</div>
+  <h3 id="dlg-title">Ask a spreadsheet anything</h3>
+  <p class="lead">Upload a table and ask in plain language. You get the SQL, the result, a chart and a narrative, all computed from the same numbers.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>Profiles the schema once and keeps it as shared context.</li><li>Translates the question to SQL and runs it deterministically in DuckDB.</li><li>Writes the narrative and the chart spec in parallel from one result set.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>FastAPI</span><span>DuckDB</span><span>Pandas</span><span>Azure OpenAI</span><span>React</span><span>Tailwind</span></div>
+  <div class="opt"><b>The optimization bit</b>The LLM writes the query and DuckDB does the maths, so every number comes from the data.</div>
+</template>
+
+<template id="d-deck" data-p="p-deck" data-g="deck">
+  <div class="k">Client-deck skill · Claude</div>
+  <h3 id="dlg-title">Meeting decks, generated in house style</h3>
+  <p class="lead">A Claude skill that builds HTML meeting decks, client-facing (pitch, proposal, demo walkthrough) or internal (strategy, plan, update, decision), in the firm’s own visual language.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>Action titles on a 12-column grid, so every slide makes one point.</li><li>Brand line icons and animated CSS mini-visuals instead of clip art.</li><li>Statement breakers and click reveals for live presenting.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Claude skills</span><span>HTML / CSS</span><span>Design tokens</span><span>Plugin marketplace</span></div>
+  <div class="opt"><b>The optimization bit</b>One prompt replaces an afternoon of nudging boxes, and the grid is never off by a pixel.</div>
+</template>
+
+<template id="d-content" data-p="p-shield" data-g="shield">
+  <div class="k">Agentic content · Medical &amp; regulatory</div>
+  <h3 id="dlg-title">Marketing content that cites its sources</h3>
+  <p class="lead">A multi-agent workflow that drafts pharma marketing content and validates it against the SmPC, the clinical evidence and the advertising code before a human reviewer ever sees it.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>Specialist agents for query parsing, clinical extraction, SmPC validation, guideline checks, generation and compliance.</li><li>An automatic revision loop of up to three iterations to fix compliance issues.</li><li>A full audit trail: every claim traced to its reference.</li><li>Live workflow visualization, streamed as it runs.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>LangGraph</span><span>RAG</span><span>ChromaDB</span><span>Azure OpenAI</span><span>Server-sent events</span><span>React</span></div>
+  <div class="opt"><b>The optimization bit</b>Drafts reach MLR review already checked against the SmPC and the code, so reviewers spend their time on judgment calls.</div>
+</template>
+
+<template id="d-forecast" data-p="p-curve" data-g="curve">
+  <div class="k">Forecasting · Commercial</div>
+  <h3 id="dlg-title">Forecasts that survive loss of exclusivity</h3>
+  <p class="lead">Analogue-based forecasts are brittle. A new competitor, a channel shift, a pricing move or LOE, and the curve breaks. A drivers-based ML engine models <em>why</em> sales move instead.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li>Predicts sales erosion after loss of exclusivity from its underlying drivers.</li><li>Reuses one modeling framework across the lifecycle: launch, branded competition, LOE.</li><li>Runs scenarios on the same drivers the business already argues about.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Python</span><span>Gradient boosting</span><span>Feature pipelines</span><span>Scenario engine</span></div>
+  <div class="opt"><b>The optimization bit</b>When the curve moves, the model can say which driver moved it.</div>
+</template>
+
+<template id="d-tp" data-p="p-gold" data-g="wow">
+  <div class="k">World of Warcraft · After hours</div>
+  <h3 id="dlg-title">Trade Prince</h3>
+  <p class="lead">An auction-house and flipping addon. It watches the whole auction house for listings that pay, says how sure each flip is and why, tells you what to do with everything in your bags, and checks its own advice against what your purchases actually sold for.</p>
+  <h4>What it does</h4>
+  <ul class="pts"><li><strong>Deals:</strong> each listing gets a 0–100 trust score and a verdict of good, maybe or skip, with the arithmetic in a side panel.</li><li><strong>Sell:</strong> the best action for every bag item: post, vendor, disenchant or keep, with net proceeds after the cut and deposits.</li><li><strong>Craft:</strong> every known recipe that pays, its cheapest materials and its best outlet.</li><li><strong>Results:</strong> grades its own past advice against your mailbox.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Lua</span><span>Home-server collector</span><span>Blizzard web API</span><span>Every EU auction house, hourly</span><span>~3,400 automated checks</span></div>
+  <div class="opt"><b>The optimization bit</b>It is its own data provider and doesn’t depend on any other auction addon. And every buy, post and cancel is still one click by you; nothing acts on its own.</div>
+</template>
+
+<template id="d-poe" data-p="p-ember" data-g="poe2">
+  <div class="k">Path of Exile 2 · After hours</div>
+  <h3 id="dlg-title">The crafting solver</h3>
+  <p class="lead">Give it the item you have and the item you want. It returns the best next action, the expected total cost, a step-by-step plan with expected attempts per loop, a shopping list of currency, and the cost distribution you should budget for.</p>
+  <h4>How it works</h4>
+  <ul class="pts"><li>A Rust simulator models items, modifiers, every currency action, omen and tier, with exact outcome distributions.</li><li>The craft is wrapped in a Markov decision process and solved by policy iteration.</li><li>The resulting policy is measured by running real crafts back through the simulator.</li><li>Game tables come from the game files; prices come from live poe.ninja snapshots.</li><li>The distributions are cross-checked against Craft of Exile’s own emulator.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Rust</span><span>MDP</span><span>Policy iteration</span><span>Python data pipeline</span><span>Web planner</span></div>
+  <div class="opt"><b>The optimization bit</b>Earlier solvers died on state-space blow-up or took minutes per craft. Exalted Orbs are finite; compute is cheap.</div>
+</template>
+
+<template id="d-cs2" data-p="p-dust" data-g="cs2">
+  <div class="k">Counter-Strike 2 · After hours</div>
+  <h3 id="dlg-title">The trading bot</h3>
+  <p class="lead">Match-outcome models set against live prediction-market prices. Every position is sized by joint Kelly, and orders go in around the clock as resting maker bids.</p>
+  <h4>The pipeline</h4>
+  <ul class="pts"><li>Scrapes HLTV into Postgres and builds Elo, Glicko-2 and OpenSkill ratings.</li><li>A Polars feature pipeline feeds XGBoost and LightGBM at match and map level: eight production models.</li><li>A FastAPI and React dashboard shows edge, EV and Kelly targets; autos place orders, with a human on the kill switch.</li><li>A phone shell over the tailnet for checking positions on the go.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Python 3.14</span><span>Polars</span><span>XGBoost</span><span>LightGBM</span><span>Postgres</span><span>FastAPI</span><span>React</span><span>Docker</span></div>
+  <div class="opt"><b>The optimization bit</b>It never flatters its own results. On honest measurement the edge comes from disciplined timing, placing maker bids early, rather than from beating the closing price. It says so on the dashboard.</div>
+</template>
+
+<template id="d-ij" data-p="p-party" data-g="bubbles">
+  <div class="k">Party game · After hours</div>
+  <h3 id="dlg-title">Inside Joke</h3>
+  <p class="lead">Group-chat exports in, a live party quiz out. The engine finds what the chat says about the group: who replies slowest, whose catchphrase is whose, who never answers. The host picks about twenty questions and the room plays them on the TV, with phones as controllers.</p>
+  <h4>How it works</h4>
+  <ul class="pts"><li>A Python engine parses the exports, resolves people, computes statistics and runs LLM passes to produce trusted facts.</li><li>The host edits the questions at home; players scan a QR code, tap their own face and play. No accounts, no installs.</li><li>The game runs inside Postgres: functions own timers, scoring and state, and realtime channels keep every screen in sync.</li><li>The evidence is shown at each reveal, which is where the arguments start.</li></ul>
+  <h4>Under the hood</h4>
+  <div class="chips"><span>Python NLP</span><span>LLM passes</span><span>Supabase Postgres</span><span>Realtime</span><span>React</span><span>Cloudflare</span></div>
+  <div class="opt"><b>The optimization bit</b>The success metric: the room is still talking about it the next day, and the host spent under 15 minutes of hands-on work.</div>
+</template>
+
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- glyphs: white line motifs, centered like a logo on a photo ---------- */
+  const G = {
+    wow: '<img class="logo" src="img/logos/wow-forever.webp" alt="World of Warcraft">',
+    poe2: '<img class="logo" src="img/logos/poe2.webp" alt="Path of Exile 2">',
+    cs2: '<img class="logo mono" src="img/logos/cs2.svg" alt="Counter-Strike 2">',
+    orbit: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="60" cy="60" rx="54" ry="22" transform="rotate(-20 60 60)"/><ellipse cx="60" cy="60" rx="54" ry="22" transform="rotate(40 60 60)" opacity=".55"/><circle cx="60" cy="60" r="12" fill="currentColor"/><circle cx="104" cy="44" r="4.5" fill="currentColor"/></svg>',
+    radar: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="34" opacity=".6"/><circle cx="60" cy="60" r="16" opacity=".4"/><path d="M60 60 96 24"/><path d="M60 8a52 52 0 0 1 36.8 15.2L60 60Z" fill="currentColor" opacity=".25" stroke="none"/><circle cx="84" cy="46" r="4" fill="currentColor"/><circle cx="38" cy="78" r="3" fill="currentColor"/></svg>',
+    sun: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 82h100"/><path d="M28 82a32 32 0 0 1 64 0"/><path d="M60 30V18M30 46l-8-8M90 46l8-8M18 70H8M112 70h-10"/><path d="m46 66 10 10 20-22" stroke-width="2.6"/></svg>',
+    matrix: '<svg viewBox="0 0 120 120" fill="currentColor">' + Array.from({length: 25}, (_, i) => { const x = 16 + (i % 5) * 22, y = 16 + Math.floor(i / 5) * 22, on = [1,3,6,7,12,14,18,20,23].includes(i), mid = [2,9,16].includes(i); return on ? `<circle cx="${x}" cy="${y}" r="7"/>` : mid ? `<circle cx="${x}" cy="${y}" r="6" fill="none" stroke="currentColor" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="2.2" opacity=".55"/>`; }).join("") + '</svg>',
+    chat: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 20h92a6 6 0 0 1 6 6v54a6 6 0 0 1-6 6H48l-20 16V86H14a6 6 0 0 1-6-6V26a6 6 0 0 1 6-6Z"/><path d="M34 70V54M52 70V40M70 70V48M88 70V32" stroke-width="5" stroke-linecap="round"/></svg>',
+    deck: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><rect x="26" y="14" width="80" height="54" rx="4" opacity=".4"/><rect x="20" y="26" width="80" height="54" rx="4" opacity=".7"/><rect x="14" y="38" width="80" height="54" rx="4" fill="rgba(255,255,255,.08)"/><path d="M24 52h40M24 60h24" stroke-width="3"/><path d="M60 84V74M70 84V68M80 84V62" stroke-width="3"/></svg>',
+    shield: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M60 8 102 22v34c0 28-18 46-42 56C36 102 18 84 18 56V22Z"/><path d="m40 58 14 14 28-30" stroke-width="3"/></svg>',
+    curve: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 108h104M8 108V10" opacity=".5"/><path d="M10 96C30 92 38 40 62 34" stroke-width="3"/><path d="M62 34c14-3 24 8 30 26s10 34 20 38" stroke-width="3"/><path d="M62 34c14-3 26 2 46 6" stroke-dasharray="4 5" opacity=".7"/><circle cx="62" cy="34" r="5" fill="currentColor"/></svg>',
+    coin: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="64" r="40"/><circle cx="60" cy="64" r="30" opacity=".5"/><path d="M38 34 46 12l14 14 14-14 8 22" stroke-width="2.4"/><path d="M50 76c0 5 4 8 10 8s10-3 10-8-4-7-10-8-10-3-10-8 4-8 10-8 10 3 10 8M60 46v6M60 84v6" stroke-width="2.4"/></svg>',
+    hex: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M60 6 106 33v54L60 114 14 87V33Z"/><path d="M60 30 84 44v28L60 86 36 72V44Z" opacity=".6"/><path d="M60 6v24M106 33 84 44M106 87 84 72M60 114V86M14 87l22-15M14 33l22 11" opacity=".45"/><circle cx="60" cy="58" r="7" fill="currentColor"/></svg>',
+    cross: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><circle cx="60" cy="60" r="40"/><path d="M60 6v28M60 86v28M6 60h28M86 60h28"/><path d="M34 78 50 66l10 6 24-24" stroke-width="2.6"/><circle cx="84" cy="48" r="4" fill="currentColor"/></svg>',
+    bubbles: '<svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 18h56a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H34L20 72V60h-8a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z"/><path d="M52 52h56a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6h-8v12L86 94H52a6 6 0 0 1-6-6V58a6 6 0 0 1 6-6Z" fill="rgba(255,255,255,.1)"/><path d="M73 66a7 7 0 1 1 9 7c-2 .6-2 2-2 4M80 84v.5" stroke-width="2.8" stroke-linecap="round"/><path d="M22 36h36M22 44h22" opacity=".6"/></svg>'
+  };
+  const paintGlyphs = root => root.querySelectorAll("[data-g]").forEach(el => { if (!el.innerHTML) el.innerHTML = G[el.dataset.g] || ""; });
+  paintGlyphs(document);
+
+  /* ---------- nav state ---------- */
+  const nav = document.getElementById("nav");
+  const darks = [document.querySelector(".hero"), document.querySelector(".lab"), document.querySelector(".closing"), document.querySelector("footer")];
+  const navState = () => {
+    const y = 34 + 32;
+    const pastHero = scrollY > innerHeight - 140;
+    nav.classList.toggle("solid", pastHero);
+    const onDark = darks.slice(1).some(s => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom >= y; });
+    nav.classList.toggle("ondark", pastHero && onDark);
+  };
+  addEventListener("scroll", navState, { passive: true }); navState();
+
+  /* ---------- word split + reveal ---------- */
+  document.querySelectorAll("[data-split]").forEach(h => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) frag.append(t);
+          else { const s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++); s.textContent = t; frag.append(s); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== "BR") walk(n);
+    });
+    walk(h);
+  });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .2, rootMargin: "0px 0px -6% 0px" });
+  document.querySelectorAll("[data-split], .rv").forEach(el => io.observe(el));
+
+  /* ---------- scroll-lit statement ---------- */
+  const lit = document.getElementById("lit");
+  lit.innerHTML = lit.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(" ");
+  const litWords = [...lit.children];
+  const litUpdate = () => {
+    const r = lit.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * .82 - r.top) / (r.height + innerHeight * .35)));
+    const n = p * litWords.length * 1.1;
+    litWords.forEach((w, i) => w.style.setProperty("--o", Math.min(1, Math.max(.16, n - i + .16)).toFixed(2)));
+  };
+  addEventListener("scroll", litUpdate, { passive: true }); litUpdate();
+
+  /* ---------- counters ---------- */
+  const fmt = new Intl.NumberFormat("en-US");
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, d = (el.dataset.count.split(".")[1] || "").length; if (reduce) return;
+    const f = d ? new Intl.NumberFormat("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }) : fmt;
+    const t0 = performance.now(), dur = 1400 + Math.min(to, 1000);
+    const step = t => { const k = Math.min(1, (t - t0) / dur), v = to * (1 - Math.pow(1 - k, 4)); el.textContent = f.format(d ? v : Math.round(v)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
+
+  /* ---------- carousel arrows ---------- */
+  const track = document.getElementById("track");
+  document.querySelectorAll("[data-scroll]").forEach(b => b.addEventListener("click", () => {
+    const card = track.querySelector(".card"); track.scrollBy({ left: +b.dataset.scroll * (card.offsetWidth + 12) * 2, behavior: "smooth" });
+  }));
+
+  /* ---------- tabs ---------- */
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const select = t => tabs.forEach(b => {
+    const on = b === t, p = document.getElementById(b.getAttribute("aria-controls"));
+    b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    if (on) { p.hidden = false; requestAnimationFrame(() => p.classList.add("on")); } else { p.classList.remove("on"); setTimeout(() => { if (!p.classList.contains("on")) p.hidden = true; }, 800); }
+  });
+  tabs.forEach((b, i) => {
+    b.addEventListener("click", () => { select(b); clearInterval(auto); });
+    b.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); select(n); clearInterval(auto); } });
+  });
+  let ti = 0; const auto = reduce ? 0 : setInterval(() => { const s = document.querySelector(".stage").getBoundingClientRect(); if (s.top < innerHeight && s.bottom > 0) select(tabs[ti = (ti + 1) % tabs.length]); }, 5200);
+
+  /* ---------- project dialog ---------- */
+  const dlg = document.getElementById("dlg");
+  const x = '<button class="x" type="button" aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 3 10 10M13 3 3 13"/></svg></button>';
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-open]"); if (!b) return;
+    const t = document.getElementById(b.dataset.open);
+    dlg.innerHTML = `<div class="dlg-art"><div class="art ${t.dataset.p}"><div class="glyph" data-g="${t.dataset.g}"></div><div class="shade"></div></div>${x}</div><div class="dlg-body"></div>`;
+    dlg.querySelector(".dlg-body").append(t.content.cloneNode(true));
+    paintGlyphs(dlg); dlg.showModal(); dlg.scrollTop = 0;
+    dlg.querySelector(".x").addEventListener("click", () => dlg.close());
+  });
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+
+  /* ---------- lab: dot grid with a typing probe ---------- */
+  const dots = document.getElementById("dots"), probe = document.getElementById("probe"), probeT = document.getElementById("probe-t");
+  const pts = [];
+  for (let c = 0; c < 7; c++) for (let r = 0; r < 6; r++) {
+    const x = 12.5 + c * 12.5 + (r % 2 ? 6.25 : 0), y = 14 + r * 13.5;
+    if (x > 92 || (x > 30 && x < 70 && y > 34 && y < 74)) continue;
+    const i = document.createElement("i"); if ((c + r) % 3 === 0) i.className = "dim";
+    i.style.left = x + "%"; i.style.top = y + "%"; dots.append(i); pts.push([x, y]);
+  }
+  const lines = ["Solving the MDP…", "Kelly-sizing positions…", "Scanning every EU auction house…", "Parsing the group chat…", "Policy iteration: converged", "Checking 3,400 assertions…", "Pricing the map veto…", "Who replies slowest?", "Trust score: 87 / 100", "Exalts saved: many"];
+  let li = 0;
+  const typeLine = async () => {
+    const [x, y] = pts[Math.floor(Math.random() * pts.length)];
+    probe.style.left = x + "%"; probe.style.top = y + "%";
+    const s = lines[li++ % lines.length];
+    await new Promise(r => setTimeout(r, 900));
+    for (let k = 1; k <= s.length; k++) { probeT.textContent = s.slice(0, k); await new Promise(r => setTimeout(r, 38)); }
+    await new Promise(r => setTimeout(r, 1500));
+    for (let k = s.length; k >= 0; k -= 2) { probeT.textContent = s.slice(0, k); await new Promise(r => setTimeout(r, 14)); }
+    typeLine();
+  };
+  if (reduce) { probe.style.left = "62.5%"; probe.style.top = "14%"; probeT.textContent = lines[0]; } else typeLine();
+
+  /* ---------- WebGL silk ---------- */
+  const FRAG = `precision highp float;
+  uniform vec2 R; uniform float T; uniform vec3 A, B, C, D; uniform vec2 M;
+  float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+    return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+1.), f.x), f.y); }
+  float fbm(vec2 p){ float v = 0., a = .5; for (int i = 0; i < 5; i++){ v += a*n(p); p = p*2.03 + 7.1; a *= .5; } return v; }
+  void main(){
+    vec2 uv = gl_FragCoord.xy / R;
+    vec2 p = (gl_FragCoord.xy - .5*R) / R.y;
+    float t = T * .05;
+    vec2 q = p * mat2(.86, -.5, .5, .86) * vec2(.9, 2.2);
+    vec2 w = vec2(fbm(q*.9 + vec2(t, -t*.6)), fbm(q*.9 + vec2(4.3 - t*.8, 1.7 + t)));
+    float f = fbm(q*.7 + 1.8*w + M*.25 + t*.3);
+    float band = sin(q.y*2.6 + f*7. + t*3.);
+    float silk = smoothstep(-.2, 1., band) * smoothstep(.15, .95, f);
+    float sheen = pow(max(0., band), 6.) * f;
+    vec3 col = mix(A, B, smoothstep(.15, .85, f));
+    col = mix(col, C, silk*.75);
+    col += D * sheen * .9;
+    col *= .55 + .65*smoothstep(1.25, .1, length(p - vec2(.25, .35)));
+    gl_FragColor = vec4(col, 1.);
+  }`;
+  const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16) / 255);
+  const silk = (canvas, pal, scale) => {
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
+    if (!gl) { canvas.style.background = `radial-gradient(80% 80% at 40% 30%, ${pal[2]}, ${pal[0]})`; return; }
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr); gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = k => gl.getUniformLocation(pr, k);
+    ["A", "B", "C", "D"].forEach((k, i) => gl.uniform3fv(U(k), hex(pal[i])));
+    let vis = false, mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+    const size = () => { const d = Math.min(devicePixelRatio, 1.5) * scale; canvas.width = canvas.clientWidth * d; canvas.height = canvas.clientHeight * d; gl.viewport(0, 0, canvas.width, canvas.height); gl.uniform2f(U("R"), canvas.width, canvas.height); };
+    size(); addEventListener("resize", size);
+    canvas.parentElement.addEventListener("pointermove", e => { const r = canvas.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; });
+    const t0 = performance.now() - 20000;
+    const frame = t => { mx += (tx - mx) * .03; my += (ty - my) * .03; gl.uniform1f(U("T"), (t - t0) / 1000); gl.uniform2f(U("M"), mx, -my); gl.drawArrays(gl.TRIANGLES, 0, 3); if (vis && !reduce) raf = requestAnimationFrame(frame); };
+    new IntersectionObserver(([e]) => { vis = e.isIntersecting; cancelAnimationFrame(raf); if (vis) raf = requestAnimationFrame(frame); }).observe(canvas);
+    frame(performance.now());
+  };
+  // hero: near-black silk with a cool sheen; lab: brushed-steel silk
+  silk(document.getElementById("hero-gl"), ["#07080b", "#1b1f27", "#5d6676", "#9fc3ff"], .6);
+  silk(document.getElementById("lab-gl"), ["#15181e", "#3e4554", "#a3abba", "#ffffff"], .6);
+})();
+</script>
+<aside class="wip" id="wip" role="status" hidden>
+  <span class="tape" aria-hidden="true"></span>
+  <p><b>Under construction.</b> Fresh paint, and maybe a loose screw or two.<span class="more"> Have a look around. If something wobbles, it’s already on the list.</span></p>
+  <div class="wip-foot"><span>Scroll to carry on</span><button type="button" class="go">Got it</button></div>
+  <button type="button" class="x" aria-label="Dismiss the under-construction note"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 3 10 10M13 3 3 13"/></svg></button>
+</aside>
+<script>
+(() => {
+  const w = document.getElementById("wip");
+  const get = k => { try { return localStorage.getItem(k); } catch (e) {} };
+  const set = k => { try { localStorage.setItem(k, "1"); } catch (e) {} };
+  if (get("wip-dismissed")) return;
+  const first = !get("wip-seen");
+  w.classList.toggle("big", first);
+  w.hidden = false;
+  setTimeout(() => w.classList.add("in"), first ? 900 : 1400);
+  if (first) {
+    const y0 = scrollY;
+    const onScroll = () => Math.abs(scrollY - y0) > 40 && fold();
+    const fold = () => {
+      if (!w.classList.contains("big")) return;
+      removeEventListener("scroll", onScroll);
+      set("wip-seen");
+      w.style.transition = "none";
+      const swap = () => w.classList.remove("big");
+      if (!document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        swap(); w.offsetHeight; w.style.transition = ""; return;
+      }
+      document.startViewTransition(swap).finished.finally(() => (w.style.transition = ""));
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("keydown", e => e.key === "Escape" && fold());
+    w.addEventListener("click", e => { if (!e.target.closest(".x")) fold(); });
+  }
+  w.querySelector(".x").addEventListener("click", () => {
+    w.classList.remove("in"); setTimeout(() => (w.hidden = true), 600);
+    set("wip-dismissed");
+  });
+})();
+</script>
 </body>
-
 </html>

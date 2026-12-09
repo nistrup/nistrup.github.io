@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peter Nistrup · CV</title>
+<meta name="description" content="Curriculum vitae of Peter Nistrup, Head of AI. Leadership, strategy and hands-on GenAI and ML for enterprise clients.">
+<style>
+  @font-face { font-family: "Inter"; src: url("fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter-Variable-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+
+  /* Neutral ramp + one cobalt accent. */
+  :root {
+    --n0: #FFFFFF; --n50: #F8F8F8; --n100: #F1F1F1; --n200: #E4E4E4; --n300: #D0D0D0;
+    --n500: #999999; --n700: #666666; --n800: #585858; --n900: #3D3D3D; --n1000: #1E1E1E;
+    --accent: #005AAF;
+    --ink: var(--n1000); --body: var(--n900); --muted: var(--n700); --rule: var(--n200);
+  }
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body {
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif; font-optical-sizing: auto;
+    font-weight: 400; font-size: 8.6pt; line-height: 1.5; color: var(--ink); background: var(--n100);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  .page {
+    width: 210mm; height: 297mm; margin: 10mm auto; padding: 16mm 16mm 12mm;
+    background: var(--n0); position: relative; overflow: hidden;
+    box-shadow: 0 8px 24px rgb(61 61 61 / .08), 0 2px 6px rgb(61 61 61 / .05);
+    display: flex; flex-direction: column;
+  }
+  @media print {
+    body { background: none; }
+    .page { margin: 0; box-shadow: none; break-after: page; }
+    .page:last-child { break-after: auto; }
+    .toolbar { display: none !important; }
+  }
+
+  /* Header */
+  .head { display: flex; align-items: flex-end; gap: 4mm; padding-bottom: 5mm; border-bottom: 1.2px solid var(--ink); }
+  .who { flex: 1; min-width: 0; }
+  .name { font-size: 28pt; line-height: 1; font-weight: 650; letter-spacing: -.032em; }
+  .role { margin-top: 2mm; font-size: 10pt; color: var(--body); letter-spacing: -.01em; }
+  .role b { font-weight: 600; color: var(--ink); }
+  .contact { list-style: none; display: flex; flex-wrap: wrap; gap: 0 2mm; margin-top: 1.6mm; font-size: 7.8pt; color: var(--body); line-height: 1.5; }
+  .contact li + li::before { content: "·"; margin-right: 2mm; color: var(--n500); }
+  .links { list-style: none; text-align: right; font-size: 7.8pt; color: var(--body); line-height: 1.5; }
+
+  .summary { display: grid; grid-template-columns: 1fr auto; gap: 8mm; align-items: center; padding: 5mm 0; border-bottom: 1px solid var(--rule); }
+  .summary p { font-size: 10.5pt; line-height: 1.5; color: var(--body); letter-spacing: -.01em; max-width: 100mm; }
+  .summary p strong { color: var(--ink); font-weight: 600; }
+  .stats { display: flex; gap: 5.5mm; }
+  .stat .v { display: flex; align-items: center; gap: 1.2mm; font-size: 17pt; line-height: 1; font-weight: 600; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .stat .v svg { width: 4.2mm; height: 4.2mm; color: var(--accent); }
+  .stat .v sup { align-self: flex-start; margin-left: -.6mm; font-size: 8.5pt; letter-spacing: 0; color: var(--accent); }
+  .stat .l { font-size: 7.1pt; color: var(--muted); line-height: 1.35; margin-top: 1.4mm; max-width: 25mm; }
+
+  /* Body grid */
+  .cols { display: grid; grid-template-columns: 1fr 50mm; gap: 9mm; padding-top: 6mm; flex: 1; min-height: 0; }
+  .side { border-left: 1px solid var(--rule); padding-left: 6mm; }
+  h2 {
+    font-size: 6.9pt; font-weight: 650; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--muted); margin-bottom: 3.4mm; display: flex; align-items: center; gap: 2mm;
+  }
+  h2::before { content: ""; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: var(--accent); }
+  section + section { margin-top: 7mm; }
+  .side section + section { margin-top: 6mm; }
+  .kicker { font-size: 6.5pt; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+
+  /* Experience: every role is title · company, years, one muted line, bullets */
+  .job + .job { margin-top: 5mm; }
+  section:not(:first-child) .job + .job { margin-top: 3mm; }
+  .job-h { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: baseline; }
+  .job-t { font-size: 9.8pt; font-weight: 600; letter-spacing: -.01em; }
+  .job-t span { font-weight: 400; color: var(--n800); }
+  .when { font-size: 7.6pt; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .job-sub { font-size: 7.7pt; color: var(--muted); margin-top: .6mm; line-height: 1.45; }
+  .job-sub i { font-style: normal; color: var(--n500); margin: 0 .9mm; }
+  ul.b { list-style: none; margin-top: 2.2mm; }
+  ul.b li, .plain li { position: relative; padding-left: 3.4mm; color: var(--body); }
+  ul.b li + li { margin-top: 1mm; }
+  ul.b li::before, .plain li::before { content: ""; position: absolute; left: 0; top: .72em; width: 1.4mm; height: 1px; background: var(--n500); }
+  ul.b li strong { font-weight: 600; color: var(--ink); }
+  .earlier { margin-top: 5mm; }
+  .earlier .kicker { margin-bottom: 1.6mm; }
+  .earlier .row { display: grid; grid-template-columns: 1fr auto; gap: 4mm; align-items: baseline; font-size: 8.4pt; line-height: 1.75; }
+  .earlier .row b { font-weight: 600; }
+  .earlier .row span { color: var(--n800); }
+
+  /* Cards: label, title, description, stack */
+  .lede { margin: -1.2mm 0 3.4mm; font-size: 8.4pt; color: var(--body); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.4mm 7mm; }
+  .card { padding-top: 2.4mm; border-top: 1px solid var(--rule); }
+  .card h3 { margin-top: .7mm; font-size: 9pt; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+  .card p { margin-top: .9mm; font-size: 8pt; line-height: 1.5; color: var(--body); }
+  .card .stack { margin-top: 1.4mm; font-size: 7pt; line-height: 1.45; color: var(--accent); }
+
+  /* Sidebar */
+  .side h3 { font-size: 7.5pt; font-weight: 600; color: var(--ink); margin-bottom: 1mm; }
+  .side h3 ~ h3 { margin-top: 3mm; }
+  .plain { list-style: none; font-size: 8pt; color: var(--body); }
+  .plain li + li { margin-top: .8mm; }
+  .items { list-style: none; }
+  .items li + li { margin-top: 2.4mm; }
+  .items b { display: block; font-size: 8pt; font-weight: 550; color: var(--ink); line-height: 1.4; }
+  .nw { white-space: nowrap; }
+  .items span { display: block; font-size: 7.3pt; color: var(--muted); line-height: 1.45; margin-top: .3mm; }
+  .kv { display: grid; grid-template-columns: 12mm 1fr; gap: 1.4mm 1mm; font-size: 8pt; color: var(--body); line-height: 1.45; }
+  .kv dt { font-size: 7pt; color: var(--muted); line-height: 1.66; }
+
+  .foot { display: flex; justify-content: space-between; padding-top: 3mm; margin-top: auto; border-top: 1px solid var(--rule); font-size: 6.9pt; color: var(--muted); }
+
+  .toolbar { position: fixed; right: 20px; bottom: 20px; display: flex; gap: 8px; }
+  .toolbar button, .toolbar a {
+    font: 500 13px/1 "Inter", sans-serif; cursor: pointer;
+    border-radius: 99px; padding: 12px 18px; border: 1px solid var(--n1000); background: var(--n1000); color: #fff;
+    box-shadow: 0 8px 24px rgb(61 61 61 / .12);
+  }
+  .toolbar a { background: #fff; color: var(--n1000); border-color: var(--n300); }
+  .toolbar button:hover { background: var(--n900); }
+</style>
+</head>
+<body>
+
+<!-- ================= PAGE 1 ================= -->
+<article class="page">
+  <header class="head">
+    <div class="who">
+      <h1 class="name">Peter Nistrup</h1>
+      <p class="role"><b>Head of AI</b> · Leadership, strategy and hands-on AI for enterprise clients</p>
+      <ul class="contact">
+        <li>Copenhagen, Denmark</li>
+      </ul>
+    </div>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/peter-nistrup/">linkedin.com/in/peter-nistrup</a></li>
+      <li><a href="https://nistrup.github.io/">nistrup.github.io</a></li>
+    </ul>
+  </header>
+
+  <div class="summary">
+    <p>I build <strong>client-facing AI teams</strong>, win the work in front of the customer, and take AI from <strong>first demo to production</strong> in regulated enterprises. A quant by training who still writes the code. Copenhagen-based, with a network across Danish and European life science and finance.</p>
+    <div class="stats">
+      <div class="stat"><div class="v">3<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" role="img" aria-label="to"><path d="M2.5 8h11M9.5 4l4 4-4 4"/></svg>20<sup>×2</sup></div><div class="l">people, in two AI practices I built</div></div>
+      <div class="stat"><div class="v">Top 20</div><div class="l">pharma clients in Europe and the US</div></div>
+      <div class="stat"><div class="v">7 yrs</div><div class="l">shipping AI in regulated pharma</div></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <main>
+      <section>
+        <h2>Experience</h2>
+        <div class="job">
+          <div class="job-h"><div class="job-t">Head of AI <span>· Intellishore, part of Solita Group</span></div><div class="when">2025 – present</div></div>
+          <div class="job-sub">AI, machine learning and AI engineering for pharma and healthcare</div>
+          <ul class="b">
+            <li><strong>Own the AI practice</strong> end to end: strategy, offerings, hiring and delivery.</li>
+            <li><strong>Grew the team from 3 to 20</strong> consultants, data scientists and AI engineers, and run its recruiting, coaching and delivery standards.</li>
+            <li><strong>Sell the work</strong>: meet, demo, pitch and close with enterprise clients, and write the proposals and statements of work behind each deal.</li>
+            <li><strong>Advisor to client leadership</strong> on AI strategy and solution architecture, and accountable through delivery.</li>
+            <li><strong>Hands-on architect</strong> on the flagship builds, and drove the firm’s own AI adoption.</li>
+          </ul>
+        </div>
+        <div class="job">
+          <div class="job-h"><div class="job-t">Head of AI &amp; Automation <span>· BASE life science</span></div><div class="when">2019 – 2025</div></div>
+          <div class="job-sub">Five roles in six years: Junior Consultant<i>›</i>Data Science Consultant<i>›</i>Senior Data Scientist<i>›</i>Manager, Data &amp; Analytics<i>›</i>Head of AI &amp; Automation</div>
+          <ul class="b">
+            <li><strong>Built and led the AI &amp; Automation practice</strong> from 3 to 20 people, delivering ML, automation and GenAI for top 20 pharma.</li>
+            <li><strong>Put AI inside Veeva and Salesforce</strong>: trial-document classification, AI-assisted MLR review and content generation.</li>
+            <li><strong>Data scientist, 2019 – 2022</strong>: NLP, document classification and full-stack development.</li>
+            <li><strong>Employee-elected board member</strong> under Danish co-determination, 2021 – 2023.</li>
+          </ul>
+        </div>
+        <div class="earlier">
+          <div class="kicker">Earlier, alongside studies</div>
+          <div class="row"><div><b>Data Management</b> <span>· Danske Bank</span></div><div class="when">2018 – 2019</div></div>
+          <div class="row"><div><b>Student Assistant</b> <span>· Danske Invest</span></div><div class="when">2015 – 2018</div></div>
+          <div class="row"><div><b>Student Assistant</b> <span>· Danica Pension</span></div><div class="when">2013 – 2015</div></div>
+          <div class="row"><div><b>Piccolo</b> <span>· SEB</span></div><div class="when">2010 – 2013</div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="job">
+          <div class="job-h"><div class="job-t">M.Sc. Mathematical Business Economics</div><div class="when">2018 – 2020</div></div>
+          <div class="job-sub">Copenhagen Business School · GPA 10.9 (US 4.0) · thesis: <i style="font-style:italic;color:inherit;margin:0">Generating Alpha with Machines</i></div>
+        </div>
+        <div class="job">
+          <div class="job-h"><div class="job-t">B.Sc. Mathematical Business Economics</div><div class="when">2015 – 2018</div></div>
+          <div class="job-sub">Copenhagen Business School</div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side">
+      <section>
+        <h2>Expertise</h2>
+        <h3>Leadership</h3>
+        <ul class="plain"><li>Building and leading AI teams</li><li>Flat, trust-based team culture</li><li>Coaching and career growth</li><li>AI strategy and roadmaps</li><li>Executive advisory</li></ul>
+        <h3>Commercial</h3>
+        <ul class="plain"><li>Pitches and live demos</li><li>Closing enterprise deals</li><li>Proposals and SOWs</li><li>Solution design</li></ul>
+        <h3>Hands-on</h3>
+        <ul class="plain"><li>Generative and agentic AI</li><li>Machine learning and forecasting</li><li>Solution architecture</li><li>Optimization</li></ul>
+      </section>
+
+      <section>
+        <h2>Toolbox</h2>
+        <dl class="kv">
+          <dt>AI</dt><dd>Claude Code, Claude API, MCP, Azure OpenAI, LangGraph</dd>
+          <dt>Code</dt><dd>Python, TypeScript, SQL, Rust</dd>
+          <dt>Product</dt><dd>React, Next.js, FastAPI</dd>
+          <dt>Data</dt><dd>PostgreSQL, DuckDB, Polars, XGBoost</dd>
+          <dt>Cloud</dt><dd>Azure, AWS, GCP, Bicep, Terraform, Docker</dd>
+        </dl>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot"><span>Peter Nistrup · Curriculum vitae</span><span>1 / 2</span></footer>
+</article>
+
+<!-- ================= PAGE 2 ================= -->
+<article class="page">
+  <div class="cols" style="padding-top:0">
+    <main>
+      <section>
+        <h2>Selected work</h2>
+        <div class="grid">
+          <div class="card"><div class="kicker">Client · Commercial</div><h3>Account-team AI companion</h3>
+            <p>Full-stack, AI-first customer engagement platform, built and deployed in the client’s VPC. One governed data model across CRM, account plans and sales, with AI briefings, debriefs and grounded chat.</p>
+            <div class="stack">Next.js · FastAPI · PostgreSQL · Entra ID · Bicep on Azure · 770+ ADRs</div></div>
+          <div class="card"><div class="kicker">Client · R&amp;D and strategy</div><h3>Competitive intelligence platform</h3>
+            <p>Connector-based ingestion from FDA, EMA, ClinicalTrials.gov, PubMed and OpenFDA. A two-stage LLM pipeline extracts entities and scores relevance against weighted competitor tiers.</p>
+            <div class="stack">FastAPI · async SQLAlchemy · PostgreSQL + pgvector · Azure OpenAI · React</div></div>
+          <div class="card"><div class="kicker">Client · Analytics</div><h3>Chat with your data</h3>
+            <p>Natural-language analytics on uploaded tables. The LLM writes the SQL and DuckDB executes it deterministically, so the narrative and the chart come from one computed result.</p>
+            <div class="stack">FastAPI · DuckDB · Pandas · Azure OpenAI · React</div></div>
+          <div class="card"><div class="kicker">Internal · Productivity</div><h3>Actionable Hub</h3>
+            <p>An unattended Claude agent reads Outlook, Teams, SharePoint and meeting notes on a schedule and returns a five-minute brief with drafted replies. It proposes; it never sends.</p>
+            <div class="stack">Claude skills · MCP connectors · scheduled runs · Notion · React</div></div>
+          <div class="card"><div class="kicker">Internal · Sales</div><h3>Cross-sell platform</h3>
+            <p>A matrix of proven AI cases against every client and prospect, showing where each case is live, being pitched or open territory, with coverage analytics.</p>
+            <div class="stack">React · TypeScript · Supabase · Vercel · SSO</div></div>
+          <div class="card"><div class="kicker">Internal · Sales enablement</div><h3>Client-deck skill</h3>
+            <p>A Claude skill that turns one prompt into a client or internal meeting deck in the firm’s design system, distributed through an internal plugin marketplace.</p>
+            <div class="stack">Claude skills · HTML and CSS · design tokens</div></div>
+        </div>
+      </section>
+
+      <section>
+        <h2>After hours</h2>
+        <p class="lede">A builder at heart: most evenings end in a side project, held to the same standard as client work.</p>
+        <div class="grid">
+          <div class="card"><div class="kicker">World of Warcraft</div><h3>Trade Prince</h3>
+            <p>An auction-house addon backed by a home-server collector that pulls every EU auction house hourly. Each flip gets a <span class="nw">0–100</span> trust score, and past advice is graded against real sales.</p>
+            <div class="stack">Lua · Python · Blizzard API · ~3,400 automated checks</div></div>
+          <div class="card"><div class="kicker">Path of Exile 2</div><h3>Crafting solver</h3>
+            <p>A Rust simulator with exact outcome distributions for every currency, omen and tier, wrapped in a Markov decision process and solved by policy iteration.</p>
+            <div class="stack">Rust · MDP · policy iteration · live poe.ninja prices</div></div>
+          <div class="card"><div class="kicker">Counter-Strike 2</div><h3>Trading bot</h3>
+            <p>Elo, Glicko-2 and OpenSkill ratings feed eight XGBoost and LightGBM models. Positions are joint-Kelly sized against live prediction-market prices, behind a kill switch.</p>
+            <div class="stack">Python · Polars · PostgreSQL · FastAPI · Docker</div></div>
+          <div class="card"><div class="kicker">Party game</div><h3>Inside Joke</h3>
+            <p>NLP and LLM passes turn group-chat exports into trusted facts for a live quiz. The game engine runs inside Postgres, with realtime channels syncing the TV and every phone.</p>
+            <div class="stack">Python · Supabase Realtime · React · Cloudflare</div></div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="side">
+
+      <section>
+        <h2>Certifications</h2>
+        <ul class="items">
+          <li><b>AI: Implications for Business Strategy</b><span>MIT Sloan School of Management</span><span>2024</span></li>
+          <li><b>Inspiring Leadership through Emotional Intelligence</b><span>Case Western Reserve University</span><span>2025</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Speaking &amp; writing</h2>
+        <ul class="items">
+          <li><b>The agentic future of customer engagement in pharma</b><span>GenAI Zürich</span><span>2026</span></li>
+          <li><b>Embedding GenAI in Veeva Vault</b><span>Veeva Summit, Europe and Boston</span></li>
+          <li><b>Drivers-based ML forecasting through loss of exclusivity</b><span>Webinar</span><span>2026</span></li>
+          <li><b>1.2M+ views on data science and Python</b><span>Medium, Towards Data Science</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Languages</h2>
+        <ul class="items">
+          <li><b>Danish</b><span>Native</span></li>
+          <li><b>English</b><span>Native or bilingual</span></li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="foot"><span>Peter Nistrup · Curriculum vitae</span><span>2 / 2</span></footer>
+</article>
+
+<div class="toolbar">
+  <a href="./">← Portfolio</a>
+  <button type="button" onclick="window.print()">Save as PDF</button>
+</div>
+</body>
+</html>
