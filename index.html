@@ -326,6 +326,11 @@ section { position: relative; }
 .talk .k { font-size: 12px; font-weight: 550; letter-spacing: .09em; text-transform: uppercase; color: var(--g700); }
 .talk h3 { font-size: 21px; line-height: 1.3; letter-spacing: -.025em; font-weight: 460; margin-top: 14px; }
 .talk p { font-size: 14px; color: var(--g700); margin-top: 10px; }
+.talk .tl { display: block; align-self: flex-start; height: var(--h, 22px); width: auto; margin-top: 24px; filter: grayscale(1); opacity: .72; transition: filter .4s var(--ease), opacity .4s var(--ease); }
+.talk:hover .tl { filter: none; opacity: 1; }
+.talk .tf { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.talk .tf .tl, .talk .tf .go { margin-top: 0; }
+.talk .tf .go { white-space: nowrap; }
 .talk .go { margin-top: 24px; font-size: 14px; display: inline-flex; gap: 8px; align-items: center; }
 .articles { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; border-top: 1px solid var(--g200); }
 .articles a { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--g200); font-size: 16px; letter-spacing: -.01em; transition: padding .35s var(--ease); }
@@ -488,9 +493,9 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
         <li class="rv"><span class="yr">2019 – 2025</span><span class="t">Five roles in six years<span>Built the AI &amp; Automation practice from around 3 to 20 people for top-20 pharma clients, and served as employee-elected board member.</span>
           <span class="ladder"><b>Junior Consultant</b><b>Data Science Consultant</b><b>Senior Data Scientist</b><b>Manager, Data &amp; Analytics</b><b>Head of AI &amp; Automation</b></span></span><span class="org"><img src="img/logos/base.svg" alt="BASE life science" style="--h:34px" loading="lazy"></span></li>
         <li class="rv"><span class="yr">2018 – 2019</span><span class="t">Data Management<span>Reference and market data.</span></span><span class="org"><img src="img/logos/danskebank.svg" alt="Danske Bank" style="--h:17px" loading="lazy"></span></li>
-        <li class="rv"><span class="yr">2015 – 2018</span><span class="t">Student Assistant<span>Asset management.</span></span><span class="org"><img src="img/logos/danskeinvest.svg" alt="Danske Invest" style="--h:17px" loading="lazy"></span></li>
-        <li class="rv"><span class="yr">2013 – 2015</span><span class="t">Student Assistant<span>Pensions.</span></span><span class="org"><img src="img/logos/danica.svg" alt="Danica Pension" style="--h:19px" loading="lazy"></span></li>
-        <li class="rv"><span class="yr">2010 – 2013</span><span class="t">Piccolo<span>Making the coffee and watching the trading floor.</span></span><span class="org"><img src="img/logos/seb.svg" alt="SEB" style="--h:22px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2015 – 2018</span><span class="t">Portfolio Asset Management</span><span class="org"><img src="img/logos/danskeinvest.svg" alt="Danske Invest" style="--h:17px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2013 – 2015</span><span class="t">Pensions and Policies</span><span class="org"><img src="img/logos/danica.svg" alt="Danica Pension" style="--h:19px" loading="lazy"></span></li>
+        <li class="rv"><span class="yr">2010 – 2013</span><span class="t">Student Assistant<span>Making the coffee and watching the trading floor.</span></span><span class="org"><img src="img/logos/seb.svg" alt="SEB" style="--h:22px" loading="lazy"></span></li>
       </ol>
       <div class="edu">
         <div class="rv"><img class="edu-logo" src="img/logos/cbs.svg" alt="Copenhagen Business School" style="--h:46px" loading="lazy"><b>M.Sc. and B.Sc. Mathematical Business Economics</b><span>Copenhagen Business School · 2018 and 2020<br>GPA 10.9 (US 4.0) · thesis on AI for stock selection</span></div>
@@ -580,10 +585,10 @@ dialog[open]::backdrop { animation: fade .4s var(--ease); }
       <a class="pill pill-line rv" href="https://medium.com/@peter.nistrup" target="_blank" rel="noopener">All articles ↗</a>
     </div>
     <div class="talks">
-      <div class="talk rv"><div><div class="k">GenAI Zürich · 2026</div><h3>The Agentic Future of Customer Engagement in Pharma</h3><p>Copilots that lead with priorities and next-best actions.</p></div></div>
-      <div class="talk rv" style="--d:80ms"><div><div class="k">Veeva Summit · Europe &amp; Boston</div><h3>Embedding GenAI in Veeva Vault</h3><p>Two Innovation Theater sessions, and both ran out of headsets.</p></div></div>
-      <div class="talk rv" style="--d:160ms"><div><div class="k">Webinar · 2026</div><h3>Drivers-based ML forecasting</h3><p>Why analogue-based forecasts break, and one engine that holds from launch to loss of exclusivity.</p></div></div>
-      <a class="talk rv" style="--d:240ms" href="https://medium.com/@peter.nistrup" target="_blank" rel="noopener"><div><div class="k">Medium · Towards Data Science</div><h3>1.2M+ views on data science and Python</h3><p>Tutorials and Python tricks that people still find years later.</p></div><span class="go">Read on Medium ↗</span></a>
+      <div class="talk rv"><div><div class="k">GenAI Zürich · 2026</div><h3>The Agentic Future of Customer Engagement in Pharma</h3><p>Copilots that lead with priorities and next-best actions.</p></div><img class="tl" src="img/logos/genaizurich.png" alt="GenAI Zürich" style="--h:22px" loading="lazy"></div>
+      <div class="talk rv" style="--d:80ms"><div><div class="k">Veeva Summit · Europe &amp; Boston</div><h3>Embedding GenAI in Veeva Vault</h3><p>Two Innovation Theater sessions, and both ran out of headsets.</p></div><img class="tl" src="img/logos/veeva.svg" alt="Veeva" style="--h:22px" loading="lazy"></div>
+      <div class="talk rv" style="--d:160ms"><div><div class="k">Webinar · 2026</div><h3>Drivers-based ML forecasting</h3><p>Why analogue-based forecasts break, and one engine that holds from launch to loss of exclusivity.</p></div><img class="tl" src="img/logos/intellishore.svg" alt="Intellishore" style="--h:26px" loading="lazy"></div>
+      <a class="talk rv" style="--d:240ms" href="https://medium.com/@peter.nistrup" target="_blank" rel="noopener"><div><div class="k">Medium · Towards Data Science</div><h3>1.2M+ views on data science and Python</h3><p>Tutorials and Python tricks that people still find years later.</p></div><span class="tf"><img class="tl" src="img/logos/medium.svg" alt="Medium" style="--h:19px" loading="lazy"><span class="go">Read ↗</span></span></a>
     </div>
     <div class="articles rv">
       <a href="https://towardsdatascience.com/exploring-your-data-with-just-1-line-of-python-4b35ce21a82d" target="_blank" rel="noopener">Exploring your data with just 1 line of Python <span>Towards Data Science ↗</span></a>
